@@ -77,9 +77,9 @@ of these already exists.
 
 ## Refining a requirement
 
-**Run [`/refine`](.claude/commands/refine.md).** It runs the whole process: loads the
+**Run the `refine` command** (see `.kiro/steering/command-refine.md`). It runs the whole process: loads the
 knowledge base and each repo's generated artefacts, interviews the requester via
-[`interview-me`](.claude/skills/interview-me/SKILL.md), records every question and answer, and
+`interview-me`, records every question and answer, and
 produces the agreed requirement.
 
 ```
@@ -97,7 +97,7 @@ Three pieces, each with one job:
 
 | | Job |
 |---|---|
-| **`/refine`** command | Entry point. Resolves the target folder, decides new / resume / re-refine. |
+| **`refine` command** | Entry point. Resolves the target folder, decides new / resume / re-refine. |
 | **`refine-requirement`** skill | The session — context loading, records, state, versioning. |
 | **`interview-me`** skill | The questioning method. `refine-requirement` supplies the grounding it assumes. |
 
@@ -132,7 +132,8 @@ applies to itself.
 
 ## Turning a requirement into a spec (spec-kit)
 
-Once `/refine` produces a `requirements-v<n>.md`, **[`/specify-requirement`](.claude/commands/specify-requirement.md)**
+Once the `refine` command produces a `requirements-v<n>.md`, **the `specify-requirement` command**
+(see `.kiro/steering/command-specify-requirement.md`)
 feeds it into [spec-kit](https://github.com/github/spec-kit) to produce a structured spec —
 User Stories, Acceptance Scenarios, and Functional Requirements, all in Given/When/Then with
 concrete example data (required by [the constitution](.specify/memory/constitution.md)).

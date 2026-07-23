@@ -1,11 +1,15 @@
 ---
-description: Start, resume, or re-run a requirement refinement session
-argument-hint: [requirement folder or slug]
+inclusion: manual
 ---
+
+# Command: refine
+
+> Start, resume, or re-run a requirement refinement session.
+> Argument: [requirement folder or slug]
 
 Run a requirement-refinement session using the **`refine-requirement`** skill.
 
-Load `.claude/skills/refine-requirement/SKILL.md` and follow it. It is the authority on the
+Load `.kiro/skills/refine-requirement/SKILL.md` and follow it. It is the authority on the
 process — the notes below only cover how to start.
 
 ## Target

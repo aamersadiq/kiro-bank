@@ -1,0 +1,18 @@
+{
+  "name": "bank-harness-fe",
+  "description": "React SPA agent for the bank-harness front-end. Handles development, codebase discovery, and onboarding prep.",
+  "tools": ["read", "write", "shell", "grep", "glob", "code"],
+  "allowedTools": ["read", "grep", "glob"],
+  "toolsSettings": {
+    "shell": {
+      "allowedCommands": [
+        "npx skills .*"
+      ],
+      "autoAllowReadonly": true
+    }
+  },
+  "resources": [
+    "file://.kiro/steering/**/*.md",
+    "skill://.kiro/skills/**/SKILL.md"
+  ]
+}
