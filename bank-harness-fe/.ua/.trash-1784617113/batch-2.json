@@ -1,0 +1,234 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/components/Banner.tsx",
+      "type": "file",
+      "name": "Banner.tsx",
+      "filePath": "src/components/Banner.tsx",
+      "summary": "Presentational banner components for surfacing feedback in forms: ErrorBanner extracts a message from an unknown error with an optional retry action, and SuccessBanner wraps arbitrary success content.",
+      "tags": ["component", "ui", "error-handling", "feedback"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/Banner.tsx:ErrorBanner",
+      "type": "function",
+      "name": "ErrorBanner",
+      "filePath": "src/components/Banner.tsx",
+      "lineRange": [3, 15],
+      "summary": "Renders an alert-role banner showing an error message (falling back to a generic message for non-Error values) with an optional Retry button.",
+      "tags": ["component", "error-handling", "ui"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/Banner.tsx:SuccessBanner",
+      "type": "function",
+      "name": "SuccessBanner",
+      "filePath": "src/components/Banner.tsx",
+      "lineRange": [17, 23],
+      "summary": "Renders a status-role banner wrapping arbitrary children to convey a successful operation.",
+      "tags": ["component", "ui", "feedback"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/Field.tsx",
+      "type": "file",
+      "name": "Field.tsx",
+      "filePath": "src/components/Field.tsx",
+      "summary": "Reusable form field wrapper that renders a label, the input control, and conditional hint or validation error text.",
+      "tags": ["component", "ui", "form", "validation"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/Field.tsx:Field",
+      "type": "function",
+      "name": "Field",
+      "filePath": "src/components/Field.tsx",
+      "lineRange": [11, 24],
+      "summary": "Wraps a labeled form control, displaying a hint when valid or an alert-role error message when validation fails.",
+      "tags": ["component", "form", "validation", "ui"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/SingleAccountTxnForm.tsx",
+      "type": "file",
+      "name": "SingleAccountTxnForm.tsx",
+      "filePath": "src/components/SingleAccountTxnForm.tsx",
+      "summary": "Shared React Hook Form + Zod form for single-account transactions (deposit and withdraw), rendering account selection, amount, and description fields with validation and submit handling.",
+      "tags": ["component", "form", "validation", "transaction"],
+      "complexity": "moderate",
+      "languageNotes": "Uses react-hook-form with zodResolver against the shared depositSchema for both deposit and withdraw flows, since both share the same { accountId, amount, description } shape."
+    },
+    {
+      "id": "function:src/components/SingleAccountTxnForm.tsx:SingleAccountTxnForm",
+      "type": "function",
+      "name": "SingleAccountTxnForm",
+      "filePath": "src/components/SingleAccountTxnForm.tsx",
+      "lineRange": [20, 86],
+      "summary": "Renders and manages the deposit/withdraw transaction form, validating input via Zod, calling the provided onSubmit handler, and resetting amount/description on success while retaining the selected account.",
+      "tags": ["form", "validation", "transaction", "component"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/Spinner.tsx",
+      "type": "file",
+      "name": "Spinner.tsx",
+      "filePath": "src/components/Spinner.tsx",
+      "summary": "Minimal accessible loading indicator component with a customizable label.",
+      "tags": ["component", "ui", "loading-state"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/Spinner.tsx:Spinner",
+      "type": "function",
+      "name": "Spinner",
+      "filePath": "src/components/Spinner.tsx",
+      "lineRange": [1, 8],
+      "summary": "Renders an ARIA-live loading indicator with a default or custom label.",
+      "tags": ["component", "ui", "loading-state", "accessibility"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/validation.ts",
+      "type": "file",
+      "name": "validation.ts",
+      "filePath": "src/lib/validation.ts",
+      "summary": "Zod validation schemas for account, deposit, withdraw, and transfer forms, mirroring the backend Joi validation rules (name/description length limits, positive amount with 2dp, distinct transfer accounts).",
+      "tags": ["validation", "schema", "form", "zod"],
+      "complexity": "moderate",
+      "languageNotes": "Uses z.preprocess to normalize empty/NaN amount inputs before numeric validation, and .refine() on transferSchema to enforce that source and target accounts differ."
+    },
+    {
+      "id": "file:src/pages/CreateAccountPage.tsx",
+      "type": "file",
+      "name": "CreateAccountPage.tsx",
+      "filePath": "src/pages/CreateAccountPage.tsx",
+      "summary": "Page for creating a new bank account via a name-only form; on success navigates to the new account's detail page.",
+      "tags": ["page", "form", "account-management", "validation"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/pages/CreateAccountPage.tsx:CreateAccountPage",
+      "type": "function",
+      "name": "CreateAccountPage",
+      "filePath": "src/pages/CreateAccountPage.tsx",
+      "lineRange": [9, 66],
+      "summary": "Renders the create-account form, validates the name with Zod, submits via useCreateAccount, and navigates to the created account's detail page on success.",
+      "tags": ["page", "form", "account-management"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/pages/DepositPage.tsx",
+      "type": "file",
+      "name": "DepositPage.tsx",
+      "filePath": "src/pages/DepositPage.tsx",
+      "summary": "Page for depositing funds into an existing account, showing account loading/error/empty states and a shared transaction form, with a success banner on completion.",
+      "tags": ["page", "transaction", "form", "deposit"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/pages/DepositPage.tsx:DepositPage",
+      "type": "function",
+      "name": "DepositPage",
+      "filePath": "src/pages/DepositPage.tsx",
+      "lineRange": [10, 59],
+      "summary": "Loads accounts, pre-selects one from the URL query string, and submits deposit transactions via useDeposit, rendering loading/error/empty/success states around the shared SingleAccountTxnForm.",
+      "tags": ["page", "transaction", "deposit", "form"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/pages/WithdrawPage.tsx",
+      "type": "file",
+      "name": "WithdrawPage.tsx",
+      "filePath": "src/pages/WithdrawPage.tsx",
+      "summary": "Page for withdrawing funds from an existing account (no overdraft allowed), showing account loading/error/empty states and a shared transaction form, with a success banner on completion.",
+      "tags": ["page", "transaction", "form", "withdrawal"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/pages/WithdrawPage.tsx:WithdrawPage",
+      "type": "function",
+      "name": "WithdrawPage",
+      "filePath": "src/pages/WithdrawPage.tsx",
+      "lineRange": [10, 61],
+      "summary": "Loads accounts, pre-selects one from the URL query string, and submits withdrawal transactions via useWithdraw, rendering loading/error/empty/success states around the shared SingleAccountTxnForm.",
+      "tags": ["page", "transaction", "withdrawal", "form"],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    { "source": "file:src/components/Banner.tsx", "target": "function:src/components/Banner.tsx:ErrorBanner", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/components/Banner.tsx", "target": "function:src/components/Banner.tsx:ErrorBanner", "type": "exports", "direction": "forward", "weight": 0.8 },
+    { "source": "file:src/components/Banner.tsx", "target": "function:src/components/Banner.tsx:SuccessBanner", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/components/Banner.tsx", "target": "function:src/components/Banner.tsx:SuccessBanner", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/components/Field.tsx", "target": "function:src/components/Field.tsx:Field", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/components/Field.tsx", "target": "function:src/components/Field.tsx:Field", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/components/SingleAccountTxnForm.tsx", "target": "function:src/components/SingleAccountTxnForm.tsx:SingleAccountTxnForm", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/components/SingleAccountTxnForm.tsx", "target": "function:src/components/SingleAccountTxnForm.tsx:SingleAccountTxnForm", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/components/Spinner.tsx", "target": "function:src/components/Spinner.tsx:Spinner", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/components/Spinner.tsx", "target": "function:src/components/Spinner.tsx:Spinner", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/pages/CreateAccountPage.tsx", "target": "function:src/pages/CreateAccountPage.tsx:CreateAccountPage", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/pages/CreateAccountPage.tsx", "target": "function:src/pages/CreateAccountPage.tsx:CreateAccountPage", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/pages/DepositPage.tsx", "target": "function:src/pages/DepositPage.tsx:DepositPage", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/pages/DepositPage.tsx", "target": "function:src/pages/DepositPage.tsx:DepositPage", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/pages/WithdrawPage.tsx", "target": "function:src/pages/WithdrawPage.tsx:WithdrawPage", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/pages/WithdrawPage.tsx", "target": "function:src/pages/WithdrawPage.tsx:WithdrawPage", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "file:src/components/SingleAccountTxnForm.tsx", "target": "file:src/api/types.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/SingleAccountTxnForm.tsx", "target": "file:src/components/AccountSelect.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/SingleAccountTxnForm.tsx", "target": "file:src/components/Banner.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/SingleAccountTxnForm.tsx", "target": "file:src/components/Field.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/SingleAccountTxnForm.tsx", "target": "file:src/lib/validation.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/pages/CreateAccountPage.tsx", "target": "file:src/components/Banner.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/pages/CreateAccountPage.tsx", "target": "file:src/components/Field.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/pages/CreateAccountPage.tsx", "target": "file:src/hooks/useAccounts.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/pages/CreateAccountPage.tsx", "target": "file:src/lib/validation.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/pages/DepositPage.tsx", "target": "file:src/components/Banner.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/pages/DepositPage.tsx", "target": "file:src/components/Money.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/pages/DepositPage.tsx", "target": "file:src/components/SingleAccountTxnForm.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/pages/DepositPage.tsx", "target": "file:src/components/Spinner.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/pages/DepositPage.tsx", "target": "file:src/hooks/useAccounts.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/pages/DepositPage.tsx", "target": "file:src/hooks/useTransactions.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/pages/DepositPage.tsx", "target": "file:src/lib/validation.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/pages/WithdrawPage.tsx", "target": "file:src/components/Banner.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/pages/WithdrawPage.tsx", "target": "file:src/components/Money.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/pages/WithdrawPage.tsx", "target": "file:src/components/SingleAccountTxnForm.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/pages/WithdrawPage.tsx", "target": "file:src/components/Spinner.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/pages/WithdrawPage.tsx", "target": "file:src/hooks/useAccounts.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/pages/WithdrawPage.tsx", "target": "file:src/hooks/useTransactions.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/pages/WithdrawPage.tsx", "target": "file:src/lib/validation.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "function:src/pages/CreateAccountPage.tsx:CreateAccountPage", "target": "function:src/hooks/useAccounts.ts:useCreateAccount", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/pages/DepositPage.tsx:DepositPage", "target": "function:src/hooks/useAccounts.ts:useAccounts", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/pages/DepositPage.tsx:DepositPage", "target": "function:src/hooks/useTransactions.ts:useDeposit", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/pages/WithdrawPage.tsx:WithdrawPage", "target": "function:src/hooks/useAccounts.ts:useAccounts", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/pages/WithdrawPage.tsx:WithdrawPage", "target": "function:src/hooks/useTransactions.ts:useWithdraw", "type": "calls", "direction": "forward", "weight": 0.8 },
+
+    { "source": "function:src/components/SingleAccountTxnForm.tsx:SingleAccountTxnForm", "target": "function:src/components/Banner.tsx:ErrorBanner", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "function:src/components/SingleAccountTxnForm.tsx:SingleAccountTxnForm", "target": "function:src/components/Field.tsx:Field", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "function:src/components/SingleAccountTxnForm.tsx:SingleAccountTxnForm", "target": "function:src/components/AccountSelect.tsx:AccountSelect", "type": "contains", "direction": "forward", "weight": 1.0 },
+
+    { "source": "function:src/pages/CreateAccountPage.tsx:CreateAccountPage", "target": "function:src/components/Field.tsx:Field", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "function:src/pages/CreateAccountPage.tsx:CreateAccountPage", "target": "function:src/components/Banner.tsx:ErrorBanner", "type": "contains", "direction": "forward", "weight": 1.0 },
+
+    { "source": "function:src/pages/DepositPage.tsx:DepositPage", "target": "function:src/components/SingleAccountTxnForm.tsx:SingleAccountTxnForm", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "function:src/pages/DepositPage.tsx:DepositPage", "target": "function:src/components/Spinner.tsx:Spinner", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "function:src/pages/DepositPage.tsx:DepositPage", "target": "function:src/components/Banner.tsx:ErrorBanner", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "function:src/pages/DepositPage.tsx:DepositPage", "target": "function:src/components/Banner.tsx:SuccessBanner", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "function:src/pages/DepositPage.tsx:DepositPage", "target": "function:src/components/Money.tsx:Money", "type": "contains", "direction": "forward", "weight": 1.0 },
+
+    { "source": "function:src/pages/WithdrawPage.tsx:WithdrawPage", "target": "function:src/components/SingleAccountTxnForm.tsx:SingleAccountTxnForm", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "function:src/pages/WithdrawPage.tsx:WithdrawPage", "target": "function:src/components/Spinner.tsx:Spinner", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "function:src/pages/WithdrawPage.tsx:WithdrawPage", "target": "function:src/components/Banner.tsx:ErrorBanner", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "function:src/pages/WithdrawPage.tsx:WithdrawPage", "target": "function:src/components/Banner.tsx:SuccessBanner", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "function:src/pages/WithdrawPage.tsx:WithdrawPage", "target": "function:src/components/Money.tsx:Money", "type": "contains", "direction": "forward", "weight": 1.0 }
+  ]
+}

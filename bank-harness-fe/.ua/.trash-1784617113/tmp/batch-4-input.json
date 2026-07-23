@@ -1,0 +1,92 @@
+{
+  "batchIndex": 4,
+  "files": [
+    {
+      "path": "src/App.tsx",
+      "language": "typescript",
+      "sizeLines": 24,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/Layout.tsx",
+      "language": "typescript",
+      "sizeLines": 48,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/main.tsx",
+      "language": "typescript",
+      "sizeLines": 24,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "src/App.tsx": [
+      "src/components/Layout.tsx",
+      "src/pages/AccountDetailPage.tsx",
+      "src/pages/AccountsPage.tsx",
+      "src/pages/CreateAccountPage.tsx",
+      "src/pages/DepositPage.tsx",
+      "src/pages/TransferPage.tsx",
+      "src/pages/WithdrawPage.tsx"
+    ],
+    "src/components/Layout.tsx": [],
+    "src/main.tsx": [
+      "src/App.tsx",
+      "src/index.css"
+    ]
+  },
+  "neighborMap": {
+    "src/App.tsx": [
+      {
+        "path": "src/pages/AccountDetailPage.tsx",
+        "batchIndex": 1,
+        "symbols": [
+          "AccountDetailPage"
+        ]
+      },
+      {
+        "path": "src/pages/AccountsPage.tsx",
+        "batchIndex": 3,
+        "symbols": [
+          "AccountsPage"
+        ]
+      },
+      {
+        "path": "src/pages/CreateAccountPage.tsx",
+        "batchIndex": 2,
+        "symbols": [
+          "CreateAccountPage"
+        ]
+      },
+      {
+        "path": "src/pages/DepositPage.tsx",
+        "batchIndex": 2,
+        "symbols": [
+          "DepositPage"
+        ]
+      },
+      {
+        "path": "src/pages/TransferPage.tsx",
+        "batchIndex": 3,
+        "symbols": [
+          "TransferPage"
+        ]
+      },
+      {
+        "path": "src/pages/WithdrawPage.tsx",
+        "batchIndex": 2,
+        "symbols": [
+          "WithdrawPage"
+        ]
+      }
+    ],
+    "src/main.tsx": [
+      {
+        "path": "src/index.css",
+        "batchIndex": 8,
+        "symbols": []
+      }
+    ]
+  }
+}

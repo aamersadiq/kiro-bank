@@ -1,0 +1,428 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 8,
+  "filesSkipped": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 8,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 8,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/components/Banner.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 23,
+      "nonEmptyLines": 21,
+      "functions": [
+        {
+          "name": "ErrorBanner",
+          "startLine": 3,
+          "endLine": 15,
+          "params": [
+            "{ error, onRetry }"
+          ]
+        },
+        {
+          "name": "SuccessBanner",
+          "startLine": 17,
+          "endLine": 23,
+          "params": [
+            "{ children }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ErrorBanner",
+          "line": 3,
+          "isDefault": false
+        },
+        {
+          "name": "SuccessBanner",
+          "line": 17,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/Field.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 24,
+      "nonEmptyLines": 22,
+      "functions": [
+        {
+          "name": "Field",
+          "startLine": 11,
+          "endLine": 24,
+          "params": [
+            "{ label, htmlFor, error, hint, children }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Field",
+          "line": 11,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/SingleAccountTxnForm.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 86,
+      "nonEmptyLines": 82,
+      "functions": [
+        {
+          "name": "SingleAccountTxnForm",
+          "startLine": 20,
+          "endLine": 86,
+          "params": [
+            "{\n  accounts,\n  defaultAccountId,\n  submitLabel,\n  pendingLabel,\n  isPending,\n  error,\n  onSubmit,\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "SingleAccountTxnForm",
+          "line": 20,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "SingleAccountTxnForm",
+          "callee": "useForm",
+          "lineNumber": 34
+        },
+        {
+          "caller": "SingleAccountTxnForm",
+          "callee": "zodResolver",
+          "lineNumber": 35
+        },
+        {
+          "caller": "SingleAccountTxnForm",
+          "callee": "handleSubmit",
+          "lineNumber": 39
+        },
+        {
+          "caller": "SingleAccountTxnForm",
+          "callee": "onSubmit",
+          "lineNumber": 41
+        },
+        {
+          "caller": "SingleAccountTxnForm",
+          "callee": "reset",
+          "lineNumber": 43
+        },
+        {
+          "caller": "SingleAccountTxnForm",
+          "callee": "register",
+          "lineNumber": 53
+        },
+        {
+          "caller": "SingleAccountTxnForm",
+          "callee": "register",
+          "lineNumber": 68
+        },
+        {
+          "caller": "SingleAccountTxnForm",
+          "callee": "register",
+          "lineNumber": 77
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/Spinner.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 8,
+      "nonEmptyLines": 8,
+      "functions": [
+        {
+          "name": "Spinner",
+          "startLine": 1,
+          "endLine": 8,
+          "params": [
+            "{ label = 'Loading…' }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Spinner",
+          "line": 1,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/validation.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 63,
+      "nonEmptyLines": 55,
+      "exports": [
+        {
+          "name": "accountSchema",
+          "line": 28,
+          "isDefault": false
+        },
+        {
+          "name": "depositSchema",
+          "line": 36,
+          "isDefault": false
+        },
+        {
+          "name": "withdrawSchema",
+          "line": 42,
+          "isDefault": false
+        },
+        {
+          "name": "transferSchema",
+          "line": 48,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 4,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/pages/CreateAccountPage.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 66,
+      "nonEmptyLines": 61,
+      "functions": [
+        {
+          "name": "CreateAccountPage",
+          "startLine": 9,
+          "endLine": 66,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "CreateAccountPage",
+          "line": 9,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "CreateAccountPage",
+          "callee": "useNavigate",
+          "lineNumber": 10
+        },
+        {
+          "caller": "CreateAccountPage",
+          "callee": "useCreateAccount",
+          "lineNumber": 11
+        },
+        {
+          "caller": "CreateAccountPage",
+          "callee": "useForm",
+          "lineNumber": 16
+        },
+        {
+          "caller": "CreateAccountPage",
+          "callee": "zodResolver",
+          "lineNumber": 17
+        },
+        {
+          "caller": "CreateAccountPage",
+          "callee": "handleSubmit",
+          "lineNumber": 21
+        },
+        {
+          "caller": "CreateAccountPage",
+          "callee": "createAccount.mutateAsync",
+          "lineNumber": 23
+        },
+        {
+          "caller": "CreateAccountPage",
+          "callee": "navigate",
+          "lineNumber": 24
+        },
+        {
+          "caller": "CreateAccountPage",
+          "callee": "register",
+          "lineNumber": 52
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/pages/DepositPage.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 59,
+      "nonEmptyLines": 55,
+      "functions": [
+        {
+          "name": "DepositPage",
+          "startLine": 10,
+          "endLine": 59,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "DepositPage",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "DepositPage",
+          "callee": "useSearchParams",
+          "lineNumber": 11
+        },
+        {
+          "caller": "DepositPage",
+          "callee": "useAccounts",
+          "lineNumber": 12
+        },
+        {
+          "caller": "DepositPage",
+          "callee": "useDeposit",
+          "lineNumber": 13
+        },
+        {
+          "caller": "submit",
+          "callee": "deposit.mutateAsync",
+          "lineNumber": 16
+        },
+        {
+          "caller": "DepositPage",
+          "callee": "accounts.refetch",
+          "lineNumber": 27
+        },
+        {
+          "caller": "DepositPage",
+          "callee": "deposit.data.status.toLowerCase",
+          "lineNumber": 42
+        },
+        {
+          "caller": "DepositPage",
+          "callee": "params.get",
+          "lineNumber": 47
+        }
+      ],
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/pages/WithdrawPage.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 61,
+      "nonEmptyLines": 57,
+      "functions": [
+        {
+          "name": "WithdrawPage",
+          "startLine": 10,
+          "endLine": 61,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "WithdrawPage",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "WithdrawPage",
+          "callee": "useSearchParams",
+          "lineNumber": 11
+        },
+        {
+          "caller": "WithdrawPage",
+          "callee": "useAccounts",
+          "lineNumber": 12
+        },
+        {
+          "caller": "WithdrawPage",
+          "callee": "useWithdraw",
+          "lineNumber": 13
+        },
+        {
+          "caller": "submit",
+          "callee": "withdraw.mutateAsync",
+          "lineNumber": 16
+        },
+        {
+          "caller": "WithdrawPage",
+          "callee": "accounts.refetch",
+          "lineNumber": 29
+        },
+        {
+          "caller": "WithdrawPage",
+          "callee": "withdraw.data.status.toLowerCase",
+          "lineNumber": 44
+        },
+        {
+          "caller": "WithdrawPage",
+          "callee": "params.get",
+          "lineNumber": 49
+        }
+      ],
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    }
+  ]
+}

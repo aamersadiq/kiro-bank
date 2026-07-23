@@ -1,0 +1,32 @@
+{
+  "issues": [],
+  "warnings": [
+    "Node 'config:skills-lock.json' has no edges (orphan)",
+    "Node 'document:.claude/commands/prep-codebase.md' has no edges (orphan)",
+    "Node 'file:src/vite-env.d.ts' has no edges (orphan)",
+    "Node 'config:tsconfig.tsbuildinfo' has no edges (orphan)"
+  ],
+  "stats": {
+    "totalNodes": 79,
+    "totalEdges": 237,
+    "totalLayers": 8,
+    "tourSteps": 9,
+    "nodeTypes": {
+      "file": 27,
+      "function": 34,
+      "class": 1,
+      "config": 6,
+      "document": 11
+    },
+    "edgeTypes": {
+      "contains": 64,
+      "exports": 34,
+      "imports": 63,
+      "calls": 29,
+      "configures": 5,
+      "documents": 31,
+      "related": 10,
+      "depends_on": 1
+    }
+  }
+}

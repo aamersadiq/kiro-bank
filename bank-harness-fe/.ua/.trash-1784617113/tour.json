@@ -1,0 +1,65 @@
+[
+  {
+    "order": 1,
+    "title": "Project Overview",
+    "description": "Start with the README to understand what this app is: a React SPA that lists bank accounts, shows account detail and transaction history (with amounts signed from that account's perspective), and lets users create accounts and move money via deposit, withdraw, and transfer. It documents the stack (React 18 + TypeScript + Vite, React Router, TanStack Query, React Hook Form + Zod) and the src/ folder structure (api, hooks, lib, components, pages) that the rest of this tour walks through.",
+    "nodeIds": ["document:README.md"]
+  },
+  {
+    "order": 2,
+    "title": "Application Entry Point",
+    "description": "main.tsx is where the app boots: it mounts the React root, creates a single TanStack Query QueryClient with app-wide defaults (retry once, no refetch-on-window-focus, 5s stale time), and wraps the router in QueryClientProvider plus React.StrictMode. Every data-fetching hook you'll see later inherits its caching behavior from this one QueryClient instance, so this file is the root of both the component tree and the data layer.",
+    "nodeIds": ["file:src/main.tsx"],
+    "languageLesson": "Centralizing query defaults (staleTime, retry, refetchOnWindowFocus) in a single QueryClient at the composition root is the standard TanStack Query pattern — it avoids re-declaring cache behavior in every hook."
+  },
+  {
+    "order": 3,
+    "title": "Routing & App Shell",
+    "description": "App.tsx builds the client-side route table with React Router's createBrowserRouter, nesting every page (accounts list, account detail, create account, deposit, withdraw, transfer) under a shared Layout element with a catch-all redirect to home. Layout.tsx renders the persistent header, navigation, and footer chrome around an Outlet, so every page you visit next is really just content swapped inside this shell.",
+    "nodeIds": ["file:src/App.tsx", "file:src/components/Layout.tsx"],
+    "languageLesson": "React Router's data-router API (createBrowserRouter with nested routes and an Outlet) differs from the older JSX <Routes>/<Route> style — routes are configured as data, and each route's element renders into its parent's Outlet."
+  },
+  {
+    "order": 4,
+    "title": "A Representative Page: Account Detail",
+    "description": "AccountDetailPage is the richest screen in the app: it shows an account's balance, quick-action links to deposit/withdraw/transfer, and a full transaction history table with per-row type/status badges and this-account-relative signed amounts (a debit from your account shows as negative even though the same transaction is a credit from the other side). It handles loading and error states explicitly, a pattern repeated across every page in this codebase.",
+    "nodeIds": ["file:src/pages/AccountDetailPage.tsx", "function:src/pages/AccountDetailPage.tsx:AccountDetailPage"]
+  },
+  {
+    "order": 5,
+    "title": "The Data-Fetching Hook Layer",
+    "description": "AccountDetailPage doesn't call the API directly — it calls useAccount and useAccountTransactions from useAccounts.ts, TanStack Query hooks that wrap the API client, manage cache keys, and handle enabled/disabled fetching once an id is available. This hook layer is the Service Layer sitting between pages and the API client: it's also where useCreateAccount lives, and its sibling useTransactions.ts holds the deposit/withdraw/transfer mutation hooks that invalidate account caches on success.",
+    "nodeIds": ["file:src/hooks/useAccounts.ts", "function:src/hooks/useAccounts.ts:useAccountTransactions"],
+    "languageLesson": "React Query's enabled option (used here to gate a query until an id prop exists) and the useMutation + onSuccess invalidateQueries pattern are the two idioms this codebase relies on for all server-state synchronization."
+  },
+  {
+    "order": 6,
+    "title": "The API Client",
+    "description": "Underneath every hook is client.ts's generic request<T> function, a thin fetch wrapper that unwraps the success/failure envelope every bank-harness endpoint returns and throws a typed ApiError with the server's message on failure. accounts.ts builds on it with simple, typed wrapper functions (getAccounts, getAccount, createAccount, getAccountTransactions) — the same shape repeated in transactions.ts for deposit/withdraw/transfer. This is the only place in the app that knows about HTTP.",
+    "nodeIds": ["file:src/api/client.ts", "file:src/api/accounts.ts"],
+    "languageLesson": "The generic request<T> function paired with an Envelope<T> interface means each endpoint call is strongly typed against its unwrapped response shape, catching envelope-handling mistakes at compile time rather than at runtime."
+  },
+  {
+    "order": 7,
+    "title": "Shared Forms & Validation",
+    "description": "Deposit and withdraw share one form, SingleAccountTxnForm, built with React Hook Form and validated by Zod schemas in validation.ts that deliberately mirror the backend's Joi validation rules (amount must be positive with 2 decimal places, name/description length limits, and transfer's source/target accounts must differ). This is how the front end avoids a class of round-trip validation errors: the same constraints are enforced before the request ever leaves the browser.",
+    "nodeIds": ["file:src/components/SingleAccountTxnForm.tsx", "file:src/lib/validation.ts"],
+    "languageLesson": "Zod's z.preprocess normalizes empty/NaN amount inputs before numeric validation runs, and .refine() adds a cross-field check (transfer's distinct-accounts rule) that a simple per-field schema can't express."
+  },
+  {
+    "order": 8,
+    "title": "Domain Model & Money Formatting",
+    "description": "api/types.ts defines the DTOs this whole app is built around — Account and Transaction, including the transaction type/status union types you saw rendered as badges in Step 4. format.ts centralizes how those values reach the screen: formatMoney and formatSignedMoney enforce the app's single '$', two-decimal display convention (matching the backend's Money value object), while formatDateTime handles locale-aware timestamps.",
+    "nodeIds": ["file:src/api/types.ts", "file:src/lib/format.ts"]
+  },
+  {
+    "order": 9,
+    "title": "Business Rules & Deeper Onboarding Docs",
+    "description": "Now that you've seen the code end-to-end, the docs/ onboarding set fills in the business context the code alone doesn't spell out: domain-model.md diagrams how Account and Transaction relate (and clarifies that Money has no separate Currency entity), business-rules.md enumerates constraints like zero-balance account opening and no-overdraft withdrawals, and workflows.md walks through all four core flows — create account, deposit/withdraw, transfer, and view history — as Mermaid diagrams with happy and unhappy paths. Together they explain the 'why' behind everything you just read in code.",
+    "nodeIds": [
+      "document:docs/domain/domain-model.md",
+      "document:docs/domain/business-rules.md",
+      "document:docs/business/workflows.md"
+    ]
+  }
+]

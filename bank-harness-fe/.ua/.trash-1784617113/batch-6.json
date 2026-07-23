@@ -1,0 +1,167 @@
+{
+  "nodes": [
+    {
+      "id": "document:docs/business/business-requirements.md",
+      "type": "document",
+      "name": "business-requirements.md",
+      "filePath": "docs/business/business-requirements.md",
+      "summary": "Reconstructed functional and non-functional requirements for the bank-harness front end — self-service account viewing and money movement (deposit/withdraw/transfer) against the bank-harness API — plus explicitly out-of-scope items like auth, multi-currency, and account types.",
+      "tags": ["documentation", "business-requirements", "onboarding", "entry-point"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/business/user-personas.md",
+      "type": "document",
+      "name": "user-personas.md",
+      "filePath": "docs/business/user-personas.md",
+      "summary": "Describes the single end-user persona (a self-service bank customer stand-in) and the sole real stakeholder (the bank-harness backend API, which owns all business rules), confirming there is no auth or operator role in this training harness.",
+      "tags": ["documentation", "personas", "stakeholders", "onboarding"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/business/workflows.md",
+      "type": "document",
+      "name": "workflows.md",
+      "filePath": "docs/business/workflows.md",
+      "summary": "End-to-end workflow diagrams and narratives for the four core flows — create account, deposit/withdraw, transfer, and view account/history — including decision points, unhappy paths, and post-success UI behaviour, mapped to the corresponding page components.",
+      "tags": ["documentation", "workflows", "onboarding", "mermaid-diagrams"],
+      "complexity": "moderate",
+      "languageNotes": "Uses embedded Mermaid flowcharts to visualize each workflow's happy/unhappy paths alongside prose decision-point and post-success notes."
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:docs/business/business-requirements.md",
+      "target": "document:docs/business/user-personas.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/business-requirements.md",
+      "target": "document:docs/business/workflows.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/user-personas.md",
+      "target": "document:docs/business/workflows.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/business-requirements.md",
+      "target": "file:src/pages/AccountsPage.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/business-requirements.md",
+      "target": "file:src/pages/AccountDetailPage.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/business-requirements.md",
+      "target": "file:src/pages/CreateAccountPage.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/business-requirements.md",
+      "target": "file:src/pages/DepositPage.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/business-requirements.md",
+      "target": "file:src/pages/WithdrawPage.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/business-requirements.md",
+      "target": "file:src/pages/TransferPage.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/business-requirements.md",
+      "target": "file:src/main.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/business-requirements.md",
+      "target": "file:src/api/client.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/business-requirements.md",
+      "target": "file:src/components/Banner.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/workflows.md",
+      "target": "file:src/pages/CreateAccountPage.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/workflows.md",
+      "target": "file:src/pages/DepositPage.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/workflows.md",
+      "target": "file:src/pages/WithdrawPage.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/workflows.md",
+      "target": "file:src/pages/TransferPage.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/workflows.md",
+      "target": "file:src/pages/AccountDetailPage.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/workflows.md",
+      "target": "file:src/components/SingleAccountTxnForm.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/user-personas.md",
+      "target": "file:src/api/client.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

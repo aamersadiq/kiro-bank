@@ -1,0 +1,102 @@
+[
+  {
+    "id": "layer:pages",
+    "name": "Pages",
+    "description": "Route-level page components — AccountsPage, AccountDetailPage, CreateAccountPage, DepositPage, WithdrawPage, and TransferPage — that compose hooks and shared UI components into each screen of the banking app.",
+    "nodeIds": [
+      "file:src/pages/AccountsPage.tsx",
+      "file:src/pages/AccountDetailPage.tsx",
+      "file:src/pages/CreateAccountPage.tsx",
+      "file:src/pages/DepositPage.tsx",
+      "file:src/pages/WithdrawPage.tsx",
+      "file:src/pages/TransferPage.tsx"
+    ]
+  },
+  {
+    "id": "layer:components",
+    "name": "UI Components",
+    "description": "Reusable presentational and form-building components — Layout, Money, Badge, Field, Banner, Spinner, AccountSelect, and SingleAccountTxnForm — shared across the page layer for rendering, feedback, and form input.",
+    "nodeIds": [
+      "file:src/components/Layout.tsx",
+      "file:src/components/Money.tsx",
+      "file:src/components/Badge.tsx",
+      "file:src/components/Field.tsx",
+      "file:src/components/Banner.tsx",
+      "file:src/components/Spinner.tsx",
+      "file:src/components/AccountSelect.tsx",
+      "file:src/components/SingleAccountTxnForm.tsx"
+    ]
+  },
+  {
+    "id": "layer:service",
+    "name": "Service Layer (Hooks)",
+    "description": "TanStack Query hooks — useAccounts and useTransactions — that wrap the API client, manage query caching and mutation invalidation, and sit between the page layer and the API client.",
+    "nodeIds": [
+      "file:src/hooks/useAccounts.ts",
+      "file:src/hooks/useTransactions.ts"
+    ]
+  },
+  {
+    "id": "layer:api",
+    "name": "API Client",
+    "description": "Thin REST client and domain type definitions for the bank-harness backend — client.ts's envelope-unwrapping fetch wrapper, accounts.ts and transactions.ts endpoint calls, and the shared DTO types they use.",
+    "nodeIds": [
+      "file:src/api/client.ts",
+      "file:src/api/accounts.ts",
+      "file:src/api/transactions.ts",
+      "file:src/api/types.ts"
+    ]
+  },
+  {
+    "id": "layer:utility",
+    "name": "Utility Layer",
+    "description": "Shared formatting and validation helpers — format.ts for money/date display and validation.ts's Zod schemas mirroring backend rules — consumed by pages and components alike.",
+    "nodeIds": [
+      "file:src/lib/format.ts",
+      "file:src/lib/validation.ts"
+    ]
+  },
+  {
+    "id": "layer:app-shell",
+    "name": "Application Shell & Bootstrap",
+    "description": "The SPA's entry point and scaffolding — main.tsx's QueryClient/React root setup, App.tsx's route table, index.html's mount point, global design-token CSS, and the Vite env type declarations.",
+    "nodeIds": [
+      "file:src/main.tsx",
+      "file:src/App.tsx",
+      "file:index.html",
+      "file:src/index.css",
+      "file:src/vite-env.d.ts"
+    ]
+  },
+  {
+    "id": "layer:config",
+    "name": "Build & Configuration",
+    "description": "Project-level build and tooling configuration — npm manifest, TypeScript and Vite config, the incremental build cache, environment variable template, and the skills lockfile.",
+    "nodeIds": [
+      "config:package.json",
+      "config:tsconfig.json",
+      "config:tsconfig.tsbuildinfo",
+      "config:vite.config.ts",
+      "config:.env.example",
+      "config:skills-lock.json"
+    ]
+  },
+  {
+    "id": "layer:documentation",
+    "name": "Documentation",
+    "description": "Onboarding and domain documentation for the front end — the top-level README and CLAUDE.md, the generated docs/business, docs/domain, and docs/tech onboarding set, and the prep-codebase slash command that produced them.",
+    "nodeIds": [
+      "document:README.md",
+      "document:CLAUDE.md",
+      "document:docs/business/business-requirements.md",
+      "document:docs/business/user-personas.md",
+      "document:docs/business/workflows.md",
+      "document:docs/domain/business-rules.md",
+      "document:docs/domain/domain-glossary.md",
+      "document:docs/domain/domain-model.md",
+      "document:docs/tech/current-architecture.md",
+      "document:docs/tech/integrations.md",
+      "document:.claude/commands/prep-codebase.md"
+    ]
+  }
+]

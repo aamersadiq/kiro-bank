@@ -1,0 +1,24 @@
+{
+  "projectRoot": "C:/Dev/dius/bank-harness-fe",
+  "batchFiles": [
+    {"path": "src/App.tsx", "language": "typescript", "sizeLines": 24, "fileCategory": "code"},
+    {"path": "src/components/Layout.tsx", "language": "typescript", "sizeLines": 48, "fileCategory": "code"},
+    {"path": "src/main.tsx", "language": "typescript", "sizeLines": 24, "fileCategory": "code"}
+  ],
+  "batchImportData": {
+    "src/App.tsx": [
+      "src/components/Layout.tsx",
+      "src/pages/AccountDetailPage.tsx",
+      "src/pages/AccountsPage.tsx",
+      "src/pages/CreateAccountPage.tsx",
+      "src/pages/DepositPage.tsx",
+      "src/pages/TransferPage.tsx",
+      "src/pages/WithdrawPage.tsx"
+    ],
+    "src/components/Layout.tsx": [],
+    "src/main.tsx": [
+      "src/App.tsx",
+      "src/index.css"
+    ]
+  }
+}

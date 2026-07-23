@@ -1,0 +1,2919 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/api/accounts.ts",
+      "type": "file",
+      "name": "accounts.ts",
+      "filePath": "src/api/accounts.ts",
+      "summary": "API client functions for account resources — listing accounts, fetching a single account, creating an account, and retrieving an account's transaction history — thin wrappers around the shared fetch client.",
+      "tags": [
+        "api-handler",
+        "utility",
+        "rest-client",
+        "accounts"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/api/client.ts",
+      "type": "file",
+      "name": "client.ts",
+      "filePath": "src/api/client.ts",
+      "summary": "Thin fetch wrapper for the bank-harness API that unwraps the success/failure response envelope returned by every endpoint and throws an ApiError carrying the server's message on failure.",
+      "tags": [
+        "api-handler",
+        "utility",
+        "error-handling",
+        "http-client"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Uses a generic `request<T>` function paired with an `Envelope<T>` interface so every endpoint call is strongly typed against its unwrapped response."
+    },
+    {
+      "id": "file:src/api/transactions.ts",
+      "type": "file",
+      "name": "transactions.ts",
+      "filePath": "src/api/transactions.ts",
+      "summary": "API client functions and input types for money-movement operations — deposit, withdraw, and transfer — posted to the bank-harness transactions endpoints.",
+      "tags": [
+        "api-handler",
+        "utility",
+        "transactions",
+        "rest-client"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/api/types.ts",
+      "type": "file",
+      "name": "types.ts",
+      "filePath": "src/api/types.ts",
+      "summary": "Domain type definitions mirroring the bank-harness API DTOs for accounts and transactions, including the transaction type/status union types.",
+      "tags": [
+        "type-definition",
+        "data-model",
+        "domain-types"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/Badge.tsx",
+      "type": "file",
+      "name": "Badge.tsx",
+      "filePath": "src/components/Badge.tsx",
+      "summary": "Small presentational badge components that render a colored label for a transaction's type or status.",
+      "tags": [
+        "component",
+        "presentational",
+        "ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/hooks/useAccounts.ts",
+      "type": "file",
+      "name": "useAccounts.ts",
+      "filePath": "src/hooks/useAccounts.ts",
+      "summary": "TanStack Query hooks for fetching all accounts, a single account, and an account's transactions, plus a mutation hook to create an account, built on a shared query-key factory.",
+      "tags": [
+        "hook",
+        "data-fetching",
+        "react-query",
+        "cache-management"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/hooks/useTransactions.ts",
+      "type": "file",
+      "name": "useTransactions.ts",
+      "filePath": "src/hooks/useTransactions.ts",
+      "summary": "TanStack Query mutation hooks for deposit, withdraw, and transfer operations that invalidate all account-related cached queries on success.",
+      "tags": [
+        "hook",
+        "data-fetching",
+        "react-query",
+        "mutation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/pages/AccountDetailPage.tsx",
+      "type": "file",
+      "name": "AccountDetailPage.tsx",
+      "filePath": "src/pages/AccountDetailPage.tsx",
+      "summary": "Account detail page showing an account's balance, quick-action links to deposit/withdraw/transfer, and a full transaction history table with loading and error states.",
+      "tags": [
+        "page",
+        "component",
+        "react-query",
+        "ui"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/api/accounts.ts:getAccounts",
+      "type": "function",
+      "name": "getAccounts",
+      "filePath": "src/api/accounts.ts",
+      "lineRange": [
+        4,
+        4
+      ],
+      "summary": "Fetches the full list of accounts from the API.",
+      "tags": [
+        "api-handler",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/api/accounts.ts:getAccount",
+      "type": "function",
+      "name": "getAccount",
+      "filePath": "src/api/accounts.ts",
+      "lineRange": [
+        6,
+        6
+      ],
+      "summary": "Fetches a single account by its id.",
+      "tags": [
+        "api-handler",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/api/accounts.ts:createAccount",
+      "type": "function",
+      "name": "createAccount",
+      "filePath": "src/api/accounts.ts",
+      "lineRange": [
+        8,
+        9
+      ],
+      "summary": "Creates a new account with the given name via a POST request.",
+      "tags": [
+        "api-handler",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/api/accounts.ts:getAccountTransactions",
+      "type": "function",
+      "name": "getAccountTransactions",
+      "filePath": "src/api/accounts.ts",
+      "lineRange": [
+        11,
+        12
+      ],
+      "summary": "Fetches the transaction history for a given account.",
+      "tags": [
+        "api-handler",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/api/client.ts:ApiError",
+      "type": "class",
+      "name": "ApiError",
+      "filePath": "src/api/client.ts",
+      "lineRange": [
+        11,
+        18
+      ],
+      "summary": "Error subclass carrying an HTTP status code, thrown by the request wrapper whenever an API call fails or the network is unreachable.",
+      "tags": [
+        "error-handling",
+        "data-model"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/api/client.ts:request",
+      "type": "function",
+      "name": "request",
+      "filePath": "src/api/client.ts",
+      "lineRange": [
+        27,
+        51
+      ],
+      "summary": "Generic fetch wrapper that calls the API, parses the success/failure response envelope, and throws ApiError on network failure or an unsuccessful response.",
+      "tags": [
+        "api-handler",
+        "error-handling",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/api/transactions.ts:deposit",
+      "type": "function",
+      "name": "deposit",
+      "filePath": "src/api/transactions.ts",
+      "lineRange": [
+        23,
+        24
+      ],
+      "summary": "Posts a deposit request to the transactions API.",
+      "tags": [
+        "api-handler",
+        "transactions"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/api/transactions.ts:withdraw",
+      "type": "function",
+      "name": "withdraw",
+      "filePath": "src/api/transactions.ts",
+      "lineRange": [
+        26,
+        27
+      ],
+      "summary": "Posts a withdrawal request to the transactions API.",
+      "tags": [
+        "api-handler",
+        "transactions"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/api/transactions.ts:transfer",
+      "type": "function",
+      "name": "transfer",
+      "filePath": "src/api/transactions.ts",
+      "lineRange": [
+        29,
+        30
+      ],
+      "summary": "Posts a transfer request between two accounts to the transactions API.",
+      "tags": [
+        "api-handler",
+        "transactions"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/Badge.tsx:TypeBadge",
+      "type": "function",
+      "name": "TypeBadge",
+      "filePath": "src/components/Badge.tsx",
+      "lineRange": [
+        3,
+        5
+      ],
+      "summary": "Renders a transaction type as a styled badge span.",
+      "tags": [
+        "component",
+        "presentational"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/Badge.tsx:StatusBadge",
+      "type": "function",
+      "name": "StatusBadge",
+      "filePath": "src/components/Badge.tsx",
+      "lineRange": [
+        7,
+        9
+      ],
+      "summary": "Renders a transaction status as a styled badge span.",
+      "tags": [
+        "component",
+        "presentational"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/hooks/useAccounts.ts:useAccounts",
+      "type": "function",
+      "name": "useAccounts",
+      "filePath": "src/hooks/useAccounts.ts",
+      "lineRange": [
+        15,
+        17
+      ],
+      "summary": "Query hook returning the list of all accounts.",
+      "tags": [
+        "hook",
+        "react-query"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/hooks/useAccounts.ts:useAccount",
+      "type": "function",
+      "name": "useAccount",
+      "filePath": "src/hooks/useAccounts.ts",
+      "lineRange": [
+        19,
+        25
+      ],
+      "summary": "Query hook returning a single account by id, enabled only once an id is provided.",
+      "tags": [
+        "hook",
+        "react-query"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/hooks/useAccounts.ts:useAccountTransactions",
+      "type": "function",
+      "name": "useAccountTransactions",
+      "filePath": "src/hooks/useAccounts.ts",
+      "lineRange": [
+        27,
+        33
+      ],
+      "summary": "Query hook returning an account's transaction history, enabled only once an id is provided.",
+      "tags": [
+        "hook",
+        "react-query"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/hooks/useAccounts.ts:useCreateAccount",
+      "type": "function",
+      "name": "useCreateAccount",
+      "filePath": "src/hooks/useAccounts.ts",
+      "lineRange": [
+        35,
+        43
+      ],
+      "summary": "Mutation hook that creates a new account and invalidates the accounts list cache on success.",
+      "tags": [
+        "hook",
+        "react-query",
+        "mutation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/hooks/useTransactions.ts:useDeposit",
+      "type": "function",
+      "name": "useDeposit",
+      "filePath": "src/hooks/useTransactions.ts",
+      "lineRange": [
+        19,
+        25
+      ],
+      "summary": "Mutation hook that performs a deposit and invalidates all account-related cached queries on success.",
+      "tags": [
+        "hook",
+        "react-query",
+        "mutation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/hooks/useTransactions.ts:useWithdraw",
+      "type": "function",
+      "name": "useWithdraw",
+      "filePath": "src/hooks/useTransactions.ts",
+      "lineRange": [
+        27,
+        33
+      ],
+      "summary": "Mutation hook that performs a withdrawal and invalidates all account-related cached queries on success.",
+      "tags": [
+        "hook",
+        "react-query",
+        "mutation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/hooks/useTransactions.ts:useTransfer",
+      "type": "function",
+      "name": "useTransfer",
+      "filePath": "src/hooks/useTransactions.ts",
+      "lineRange": [
+        35,
+        41
+      ],
+      "summary": "Mutation hook that performs a transfer between two accounts and invalidates all account-related cached queries on success.",
+      "tags": [
+        "hook",
+        "react-query",
+        "mutation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/pages/AccountDetailPage.tsx:AccountDetailPage",
+      "type": "function",
+      "name": "AccountDetailPage",
+      "filePath": "src/pages/AccountDetailPage.tsx",
+      "lineRange": [
+        17,
+        107
+      ],
+      "summary": "Page component displaying an account's balance, quick-action links, and a full transaction history table with per-row type/status badges and this-account-relative signed amounts.",
+      "tags": [
+        "page",
+        "component",
+        "react-query"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/Banner.tsx",
+      "type": "file",
+      "name": "Banner.tsx",
+      "filePath": "src/components/Banner.tsx",
+      "summary": "Presentational banner components for surfacing feedback in forms: ErrorBanner extracts a message from an unknown error with an optional retry action, and SuccessBanner wraps arbitrary success content.",
+      "tags": [
+        "component",
+        "ui",
+        "error-handling",
+        "feedback"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/Banner.tsx:ErrorBanner",
+      "type": "function",
+      "name": "ErrorBanner",
+      "filePath": "src/components/Banner.tsx",
+      "lineRange": [
+        3,
+        15
+      ],
+      "summary": "Renders an alert-role banner showing an error message (falling back to a generic message for non-Error values) with an optional Retry button.",
+      "tags": [
+        "component",
+        "error-handling",
+        "ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/Banner.tsx:SuccessBanner",
+      "type": "function",
+      "name": "SuccessBanner",
+      "filePath": "src/components/Banner.tsx",
+      "lineRange": [
+        17,
+        23
+      ],
+      "summary": "Renders a status-role banner wrapping arbitrary children to convey a successful operation.",
+      "tags": [
+        "component",
+        "ui",
+        "feedback"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/Field.tsx",
+      "type": "file",
+      "name": "Field.tsx",
+      "filePath": "src/components/Field.tsx",
+      "summary": "Reusable form field wrapper that renders a label, the input control, and conditional hint or validation error text.",
+      "tags": [
+        "component",
+        "ui",
+        "form",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/Field.tsx:Field",
+      "type": "function",
+      "name": "Field",
+      "filePath": "src/components/Field.tsx",
+      "lineRange": [
+        11,
+        24
+      ],
+      "summary": "Wraps a labeled form control, displaying a hint when valid or an alert-role error message when validation fails.",
+      "tags": [
+        "component",
+        "form",
+        "validation",
+        "ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/SingleAccountTxnForm.tsx",
+      "type": "file",
+      "name": "SingleAccountTxnForm.tsx",
+      "filePath": "src/components/SingleAccountTxnForm.tsx",
+      "summary": "Shared React Hook Form + Zod form for single-account transactions (deposit and withdraw), rendering account selection, amount, and description fields with validation and submit handling.",
+      "tags": [
+        "component",
+        "form",
+        "validation",
+        "transaction"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Uses react-hook-form with zodResolver against the shared depositSchema for both deposit and withdraw flows, since both share the same { accountId, amount, description } shape."
+    },
+    {
+      "id": "function:src/components/SingleAccountTxnForm.tsx:SingleAccountTxnForm",
+      "type": "function",
+      "name": "SingleAccountTxnForm",
+      "filePath": "src/components/SingleAccountTxnForm.tsx",
+      "lineRange": [
+        20,
+        86
+      ],
+      "summary": "Renders and manages the deposit/withdraw transaction form, validating input via Zod, calling the provided onSubmit handler, and resetting amount/description on success while retaining the selected account.",
+      "tags": [
+        "form",
+        "validation",
+        "transaction",
+        "component"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/Spinner.tsx",
+      "type": "file",
+      "name": "Spinner.tsx",
+      "filePath": "src/components/Spinner.tsx",
+      "summary": "Minimal accessible loading indicator component with a customizable label.",
+      "tags": [
+        "component",
+        "ui",
+        "loading-state"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/Spinner.tsx:Spinner",
+      "type": "function",
+      "name": "Spinner",
+      "filePath": "src/components/Spinner.tsx",
+      "lineRange": [
+        1,
+        8
+      ],
+      "summary": "Renders an ARIA-live loading indicator with a default or custom label.",
+      "tags": [
+        "component",
+        "ui",
+        "loading-state",
+        "accessibility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/validation.ts",
+      "type": "file",
+      "name": "validation.ts",
+      "filePath": "src/lib/validation.ts",
+      "summary": "Zod validation schemas for account, deposit, withdraw, and transfer forms, mirroring the backend Joi validation rules (name/description length limits, positive amount with 2dp, distinct transfer accounts).",
+      "tags": [
+        "validation",
+        "schema",
+        "form",
+        "zod"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Uses z.preprocess to normalize empty/NaN amount inputs before numeric validation, and .refine() on transferSchema to enforce that source and target accounts differ."
+    },
+    {
+      "id": "file:src/pages/CreateAccountPage.tsx",
+      "type": "file",
+      "name": "CreateAccountPage.tsx",
+      "filePath": "src/pages/CreateAccountPage.tsx",
+      "summary": "Page for creating a new bank account via a name-only form; on success navigates to the new account's detail page.",
+      "tags": [
+        "page",
+        "form",
+        "account-management",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/pages/CreateAccountPage.tsx:CreateAccountPage",
+      "type": "function",
+      "name": "CreateAccountPage",
+      "filePath": "src/pages/CreateAccountPage.tsx",
+      "lineRange": [
+        9,
+        66
+      ],
+      "summary": "Renders the create-account form, validates the name with Zod, submits via useCreateAccount, and navigates to the created account's detail page on success.",
+      "tags": [
+        "page",
+        "form",
+        "account-management"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/pages/DepositPage.tsx",
+      "type": "file",
+      "name": "DepositPage.tsx",
+      "filePath": "src/pages/DepositPage.tsx",
+      "summary": "Page for depositing funds into an existing account, showing account loading/error/empty states and a shared transaction form, with a success banner on completion.",
+      "tags": [
+        "page",
+        "transaction",
+        "form",
+        "deposit"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/pages/DepositPage.tsx:DepositPage",
+      "type": "function",
+      "name": "DepositPage",
+      "filePath": "src/pages/DepositPage.tsx",
+      "lineRange": [
+        10,
+        59
+      ],
+      "summary": "Loads accounts, pre-selects one from the URL query string, and submits deposit transactions via useDeposit, rendering loading/error/empty/success states around the shared SingleAccountTxnForm.",
+      "tags": [
+        "page",
+        "transaction",
+        "deposit",
+        "form"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/pages/WithdrawPage.tsx",
+      "type": "file",
+      "name": "WithdrawPage.tsx",
+      "filePath": "src/pages/WithdrawPage.tsx",
+      "summary": "Page for withdrawing funds from an existing account (no overdraft allowed), showing account loading/error/empty states and a shared transaction form, with a success banner on completion.",
+      "tags": [
+        "page",
+        "transaction",
+        "form",
+        "withdrawal"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/pages/WithdrawPage.tsx:WithdrawPage",
+      "type": "function",
+      "name": "WithdrawPage",
+      "filePath": "src/pages/WithdrawPage.tsx",
+      "lineRange": [
+        10,
+        61
+      ],
+      "summary": "Loads accounts, pre-selects one from the URL query string, and submits withdrawal transactions via useWithdraw, rendering loading/error/empty/success states around the shared SingleAccountTxnForm.",
+      "tags": [
+        "page",
+        "transaction",
+        "withdrawal",
+        "form"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/AccountSelect.tsx",
+      "type": "file",
+      "name": "AccountSelect.tsx",
+      "filePath": "src/components/AccountSelect.tsx",
+      "summary": "Reusable <select> input listing bank accounts by name and formatted balance, implemented with forwardRef so it composes with react-hook-form's register().",
+      "tags": [
+        "component",
+        "form",
+        "select",
+        "react-hook-form"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/AccountSelect.tsx:AccountSelect",
+      "type": "function",
+      "name": "AccountSelect",
+      "filePath": "src/components/AccountSelect.tsx",
+      "lineRange": [
+        12,
+        23
+      ],
+      "summary": "Forward-ref select component rendering an option per account, showing the account name and its formatted money balance.",
+      "tags": [
+        "component",
+        "form-control",
+        "forward-ref"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/Money.tsx",
+      "type": "file",
+      "name": "Money.tsx",
+      "filePath": "src/components/Money.tsx",
+      "summary": "Presentational component that renders a numeric monetary value with directional CSS styling and optional signed (+/-) formatting for transaction rows.",
+      "tags": [
+        "component",
+        "presentation",
+        "formatting",
+        "money"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/Money.tsx:Money",
+      "type": "function",
+      "name": "Money",
+      "filePath": "src/components/Money.tsx",
+      "lineRange": [
+        10,
+        14
+      ],
+      "summary": "Renders a <span> with a formatted money string and a positive/negative/zero tone class derived from the numeric value.",
+      "tags": [
+        "component",
+        "formatting",
+        "money"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/format.ts",
+      "type": "file",
+      "name": "format.ts",
+      "filePath": "src/lib/format.ts",
+      "summary": "Formatting utilities for currency and date/time display, centralizing the app's '$' money convention and locale-aware date formatting.",
+      "tags": [
+        "utility",
+        "formatting",
+        "money",
+        "date"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Uses a module-level Intl.NumberFormat instance so the formatter is created once and reused across calls."
+    },
+    {
+      "id": "function:src/lib/format.ts:formatMoney",
+      "type": "function",
+      "name": "formatMoney",
+      "filePath": "src/lib/format.ts",
+      "lineRange": [
+        9,
+        11
+      ],
+      "summary": "Formats a number as a two-decimal, dollar-sign-prefixed string, matching the backend Money value object's display convention.",
+      "tags": [
+        "utility",
+        "formatting",
+        "money"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/format.ts:formatSignedMoney",
+      "type": "function",
+      "name": "formatSignedMoney",
+      "filePath": "src/lib/format.ts",
+      "lineRange": [
+        14,
+        17
+      ],
+      "summary": "Wraps formatMoney to prepend an explicit +/- sign, used for transaction rows showing debits and credits.",
+      "tags": [
+        "utility",
+        "formatting",
+        "money"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/format.ts:formatDateTime",
+      "type": "function",
+      "name": "formatDateTime",
+      "filePath": "src/lib/format.ts",
+      "lineRange": [
+        19,
+        24
+      ],
+      "summary": "Formats an ISO date string into a locale-aware medium-date / short-time display string.",
+      "tags": [
+        "utility",
+        "formatting",
+        "date"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/pages/AccountsPage.tsx",
+      "type": "file",
+      "name": "AccountsPage.tsx",
+      "filePath": "src/pages/AccountsPage.tsx",
+      "summary": "Accounts list page rendering all bank accounts in a table with balance and creation date, plus links to account detail and account creation; handles loading, error, and empty states.",
+      "tags": [
+        "page",
+        "route-component",
+        "data-fetching",
+        "table"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/pages/AccountsPage.tsx:AccountsPage",
+      "type": "function",
+      "name": "AccountsPage",
+      "filePath": "src/pages/AccountsPage.tsx",
+      "lineRange": [
+        8,
+        71
+      ],
+      "summary": "Route component that fetches accounts via useAccounts and renders loading, error, empty, and populated table states with links to account details.",
+      "tags": [
+        "page",
+        "component",
+        "data-fetching"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/pages/TransferPage.tsx",
+      "type": "file",
+      "name": "TransferPage.tsx",
+      "filePath": "src/pages/TransferPage.tsx",
+      "summary": "Transfer-money page providing a Zod-validated react-hook-form to move funds between two accounts, pre-filling account selections from query-string params and reporting success or failure via banners.",
+      "tags": [
+        "page",
+        "route-component",
+        "form",
+        "validation",
+        "mutation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/pages/TransferPage.tsx:TransferPage",
+      "type": "function",
+      "name": "TransferPage",
+      "filePath": "src/pages/TransferPage.tsx",
+      "lineRange": [
+        13,
+        124
+      ],
+      "summary": "Route component that manages the transfer form: reads query-string defaults for account selection, validates input with a Zod schema via react-hook-form, submits via the useTransfer mutation, and resets the form on success.",
+      "tags": [
+        "page",
+        "form",
+        "validation",
+        "mutation"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Uses zodResolver to bridge a Zod schema into react-hook-form's validation pipeline."
+    },
+    {
+      "id": "file:src/App.tsx",
+      "type": "file",
+      "name": "App.tsx",
+      "filePath": "src/App.tsx",
+      "summary": "Defines the application's client-side route table via React Router's createBrowserRouter, wiring the Layout shell and each page (accounts list, account detail, create account, deposit, withdraw, transfer) with a catch-all redirect to home.",
+      "tags": [
+        "routing",
+        "react-router",
+        "configuration",
+        "navigation"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Uses React Router's data-router API (createBrowserRouter) with nested routes under a shared Layout element rather than JSX <Routes>."
+    },
+    {
+      "id": "file:src/components/Layout.tsx",
+      "type": "file",
+      "name": "Layout.tsx",
+      "filePath": "src/components/Layout.tsx",
+      "summary": "Shared page shell rendering the app header with brand mark and primary navigation (Accounts, Deposit, Withdraw, Transfer, + New account), an Outlet for the active route's page, and a footer.",
+      "tags": [
+        "component",
+        "layout",
+        "navigation",
+        "shared-ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main.tsx",
+      "type": "file",
+      "name": "main.tsx",
+      "filePath": "src/main.tsx",
+      "summary": "Application entry point that mounts the React root, configures a TanStack Query QueryClient (retry: 1, no refetch-on-focus, 5s stale time), and wraps the router in QueryClientProvider and React.StrictMode.",
+      "tags": [
+        "entry-point",
+        "bootstrap",
+        "providers",
+        "react-query"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Centralizes global query defaults (staleTime, retry, refetchOnWindowFocus) in one QueryClient instance shared app-wide."
+    },
+    {
+      "id": "function:src/components/Layout.tsx:Layout",
+      "type": "function",
+      "name": "Layout",
+      "filePath": "src/components/Layout.tsx",
+      "lineRange": [
+        10,
+        48
+      ],
+      "summary": "Renders the persistent app chrome (header/nav/footer) and an Outlet so nested routes render their page content inside the shared shell.",
+      "tags": [
+        "component",
+        "layout",
+        "navigation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:.env.example",
+      "type": "config",
+      "name": ".env.example",
+      "filePath": ".env.example",
+      "summary": "Template environment file documenting the two Vite env vars the app reads: the API base URL and the dev-server proxy target for the bank-harness backend.",
+      "tags": [
+        "configuration",
+        "environment-variables",
+        "dev-proxy",
+        "api-url"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:CLAUDE.md",
+      "type": "document",
+      "name": "CLAUDE.md",
+      "filePath": "CLAUDE.md",
+      "summary": "AI-assistant onboarding brief generated by the codebase-discovery skill, summarizing the app's purpose, pointing to README and docs/ for deeper context, and listing working conventions and known caveats (no auth, no test suite, broken lint script).",
+      "tags": [
+        "documentation",
+        "onboarding",
+        "ai-context",
+        "conventions"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Primary project README describing the bank-harness front end's stack, routes/views, setup steps, configuration, npm scripts, project structure, and links into the deeper docs/ onboarding set.",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "getting-started",
+        "overview"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:index.html",
+      "type": "file",
+      "name": "index.html",
+      "filePath": "index.html",
+      "summary": "Vite SPA HTML shell defining the `#root` mount point and loading `src/main.tsx` as the module entry script.",
+      "tags": [
+        "entry-point",
+        "html",
+        "vite",
+        "spa-shell"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "package.json",
+      "summary": "npm manifest for the React 18 + TypeScript + Vite front end, declaring dependencies (React Router, TanStack Query, React Hook Form, Zod) and the dev/build/preview/lint scripts.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "dependencies",
+        "npm"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:skills-lock.json",
+      "type": "config",
+      "name": "skills-lock.json",
+      "filePath": "skills-lock.json",
+      "summary": "Lockfile pinning the version and content hash of the codebase-discovery skill sourced from DiUS/agent-toolkit, ensuring reproducible skill tooling.",
+      "tags": [
+        "configuration",
+        "tooling",
+        "lockfile"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:tsconfig.json",
+      "type": "config",
+      "name": "tsconfig.json",
+      "filePath": "tsconfig.json",
+      "summary": "TypeScript compiler configuration targeting ES2021 with strict mode, bundler module resolution, and React JSX support, scoped to the `src` directory and `vite.config.ts`.",
+      "tags": [
+        "configuration",
+        "typescript",
+        "build-system",
+        "strict-mode"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/business/business-requirements.md",
+      "type": "document",
+      "name": "business-requirements.md",
+      "filePath": "docs/business/business-requirements.md",
+      "summary": "Reconstructed functional and non-functional requirements for the bank-harness front end — self-service account viewing and money movement (deposit/withdraw/transfer) against the bank-harness API — plus explicitly out-of-scope items like auth, multi-currency, and account types.",
+      "tags": [
+        "documentation",
+        "business-requirements",
+        "onboarding",
+        "entry-point"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/business/user-personas.md",
+      "type": "document",
+      "name": "user-personas.md",
+      "filePath": "docs/business/user-personas.md",
+      "summary": "Describes the single end-user persona (a self-service bank customer stand-in) and the sole real stakeholder (the bank-harness backend API, which owns all business rules), confirming there is no auth or operator role in this training harness.",
+      "tags": [
+        "documentation",
+        "personas",
+        "stakeholders",
+        "onboarding"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/business/workflows.md",
+      "type": "document",
+      "name": "workflows.md",
+      "filePath": "docs/business/workflows.md",
+      "summary": "End-to-end workflow diagrams and narratives for the four core flows — create account, deposit/withdraw, transfer, and view account/history — including decision points, unhappy paths, and post-success UI behaviour, mapped to the corresponding page components.",
+      "tags": [
+        "documentation",
+        "workflows",
+        "onboarding",
+        "mermaid-diagrams"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Uses embedded Mermaid flowcharts to visualize each workflow's happy/unhappy paths alongside prose decision-point and post-success notes."
+    },
+    {
+      "id": "document:docs/domain/business-rules.md",
+      "type": "document",
+      "name": "business-rules.md",
+      "filePath": "docs/domain/business-rules.md",
+      "summary": "Onboarding doc enumerating the business rules enforced (or expected) around accounts, money movement, and transaction lifecycle in the bank-harness front end, including the zero-balance opening rule, no-overdraft constraint, and the client-side distinct-accounts check for transfers.",
+      "tags": [
+        "documentation",
+        "business-rules",
+        "domain-knowledge",
+        "onboarding"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/domain/domain-glossary.md",
+      "type": "document",
+      "name": "domain-glossary.md",
+      "filePath": "docs/domain/domain-glossary.md",
+      "summary": "Glossary table defining core business terms used in the bank-harness front end (Account, Transaction, Deposit, Withdrawal, Transfer, Signed amount, Money, No-overdraft) and mapping each to its code-level name.",
+      "tags": [
+        "documentation",
+        "glossary",
+        "domain-knowledge",
+        "onboarding"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/domain/domain-model.md",
+      "type": "document",
+      "name": "domain-model.md",
+      "filePath": "docs/domain/domain-model.md",
+      "summary": "Describes the core domain entities (Account, Transaction) and their relationships via a mermaid ER diagram and a transaction status lifecycle diagram, clarifying that Money has no separate Currency entity and that PENDING status is effectively unused.",
+      "tags": [
+        "documentation",
+        "domain-model",
+        "domain-knowledge",
+        "onboarding"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Uses mermaid erDiagram and stateDiagram-v2 blocks to visualize entity relationships and transaction status transitions."
+    },
+    {
+      "id": "document:.claude/commands/prep-codebase.md",
+      "type": "document",
+      "name": "prep-codebase.md",
+      "filePath": ".claude/commands/prep-codebase.md",
+      "summary": "Claude Code custom slash command that chains the codebase-discovery and understand skills back-to-back, preparing an unfamiliar repo for onboarding and spec-driven work by producing onboarding docs under docs/ and an interactive knowledge graph in a single pass.",
+      "tags": [
+        "documentation",
+        "automation",
+        "slash-command",
+        "onboarding",
+        "development"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/tech/current-architecture.md",
+      "type": "document",
+      "name": "current-architecture.md",
+      "filePath": "docs/tech/current-architecture.md",
+      "summary": "Onboarding doc describing the bank-harness-fe SPA's overall architecture: the pages/components/hooks/api/lib layering, React Query as the sole client-side cache, main.tsx/App.tsx as the single entry point and route table, and known constraints such as no auth, no automated tests, and hardcoded single-currency formatting.",
+      "tags": [
+        "documentation",
+        "architecture",
+        "onboarding",
+        "entry-point"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/tech/integrations.md",
+      "type": "document",
+      "name": "integrations.md",
+      "filePath": "docs/tech/integrations.md",
+      "summary": "Onboarding doc detailing the front end's sole external dependency, the bank-harness REST API (JSON envelope, no auth), its key libraries (TanStack Query, React Hook Form + Zod, React Router), and the dev-time Vite proxy used to avoid CORS.",
+      "tags": [
+        "documentation",
+        "integrations",
+        "api",
+        "onboarding"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/index.css",
+      "type": "file",
+      "name": "index.css",
+      "filePath": "src/index.css",
+      "summary": "Global stylesheet defining CSS custom-property design tokens (surfaces, borders, shadows, radii, and semantic transaction-type/status colors for deposit/withdrawal/transfer and completed/pending/failed states) with light and dark theme variants via prefers-color-scheme, plus the app's base and utility styles.",
+      "tags": [
+        "styling",
+        "css",
+        "design-tokens",
+        "theming"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/vite-env.d.ts",
+      "type": "file",
+      "name": "vite-env.d.ts",
+      "filePath": "src/vite-env.d.ts",
+      "summary": "Ambient TypeScript declarations referencing Vite's client types and augmenting import.meta.env so the app's VITE_API_URL environment variable is type-checked project-wide.",
+      "tags": [
+        "type-definition",
+        "vite",
+        "typescript",
+        "config"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:tsconfig.tsbuildinfo",
+      "type": "config",
+      "name": "tsconfig.tsbuildinfo",
+      "filePath": "tsconfig.tsbuildinfo",
+      "summary": "Auto-generated TypeScript incremental build cache produced by tsc; not authored source and carries no meaningful project structure of its own.",
+      "tags": [
+        "generated",
+        "build-cache",
+        "typescript"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:vite.config.ts",
+      "type": "config",
+      "name": "vite.config.ts",
+      "filePath": "vite.config.ts",
+      "summary": "Vite build configuration enabling the React plugin, running the dev server on port 5174, and proxying /api requests to the bank-harness backend (VITE_PROXY_TARGET, defaulting to http://localhost:3000) so the browser only ever talks to one origin in development.",
+      "tags": [
+        "configuration",
+        "build-system",
+        "vite",
+        "proxy",
+        "dev-server"
+      ],
+      "complexity": "simple",
+      "languageNotes": "Uses Vite's server.proxy with changeOrigin, a standard pattern for routing same-origin dev requests to a separately-hosted backend and avoiding CORS."
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/api/accounts.ts",
+      "target": "function:src/api/accounts.ts:getAccounts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/api/accounts.ts",
+      "target": "function:src/api/accounts.ts:getAccount",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/api/accounts.ts",
+      "target": "function:src/api/accounts.ts:createAccount",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/api/accounts.ts",
+      "target": "function:src/api/accounts.ts:getAccountTransactions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/api/client.ts",
+      "target": "class:src/api/client.ts:ApiError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/api/client.ts",
+      "target": "function:src/api/client.ts:request",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/api/transactions.ts",
+      "target": "function:src/api/transactions.ts:deposit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/api/transactions.ts",
+      "target": "function:src/api/transactions.ts:withdraw",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/api/transactions.ts",
+      "target": "function:src/api/transactions.ts:transfer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/Badge.tsx",
+      "target": "function:src/components/Badge.tsx:TypeBadge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/Badge.tsx",
+      "target": "function:src/components/Badge.tsx:StatusBadge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/hooks/useAccounts.ts",
+      "target": "function:src/hooks/useAccounts.ts:useAccounts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/hooks/useAccounts.ts",
+      "target": "function:src/hooks/useAccounts.ts:useAccount",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/hooks/useAccounts.ts",
+      "target": "function:src/hooks/useAccounts.ts:useAccountTransactions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/hooks/useAccounts.ts",
+      "target": "function:src/hooks/useAccounts.ts:useCreateAccount",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/hooks/useTransactions.ts",
+      "target": "function:src/hooks/useTransactions.ts:useDeposit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/hooks/useTransactions.ts",
+      "target": "function:src/hooks/useTransactions.ts:useWithdraw",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/hooks/useTransactions.ts",
+      "target": "function:src/hooks/useTransactions.ts:useTransfer",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/AccountDetailPage.tsx",
+      "target": "function:src/pages/AccountDetailPage.tsx:AccountDetailPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/api/accounts.ts",
+      "target": "function:src/api/accounts.ts:getAccounts",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/api/accounts.ts",
+      "target": "function:src/api/accounts.ts:getAccount",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/api/accounts.ts",
+      "target": "function:src/api/accounts.ts:createAccount",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/api/accounts.ts",
+      "target": "function:src/api/accounts.ts:getAccountTransactions",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/api/client.ts",
+      "target": "class:src/api/client.ts:ApiError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/api/transactions.ts",
+      "target": "function:src/api/transactions.ts:deposit",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/api/transactions.ts",
+      "target": "function:src/api/transactions.ts:withdraw",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/api/transactions.ts",
+      "target": "function:src/api/transactions.ts:transfer",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/Badge.tsx",
+      "target": "function:src/components/Badge.tsx:TypeBadge",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/Badge.tsx",
+      "target": "function:src/components/Badge.tsx:StatusBadge",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/hooks/useAccounts.ts",
+      "target": "function:src/hooks/useAccounts.ts:useAccounts",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/hooks/useAccounts.ts",
+      "target": "function:src/hooks/useAccounts.ts:useAccount",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/hooks/useAccounts.ts",
+      "target": "function:src/hooks/useAccounts.ts:useAccountTransactions",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/hooks/useAccounts.ts",
+      "target": "function:src/hooks/useAccounts.ts:useCreateAccount",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/hooks/useTransactions.ts",
+      "target": "function:src/hooks/useTransactions.ts:useDeposit",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/hooks/useTransactions.ts",
+      "target": "function:src/hooks/useTransactions.ts:useWithdraw",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/hooks/useTransactions.ts",
+      "target": "function:src/hooks/useTransactions.ts:useTransfer",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/pages/AccountDetailPage.tsx",
+      "target": "function:src/pages/AccountDetailPage.tsx:AccountDetailPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/api/accounts.ts",
+      "target": "file:src/api/client.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/api/accounts.ts",
+      "target": "file:src/api/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/api/transactions.ts",
+      "target": "file:src/api/client.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/api/transactions.ts",
+      "target": "file:src/api/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/Badge.tsx",
+      "target": "file:src/api/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/hooks/useAccounts.ts",
+      "target": "file:src/api/accounts.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/hooks/useTransactions.ts",
+      "target": "file:src/api/transactions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/hooks/useTransactions.ts",
+      "target": "file:src/hooks/useAccounts.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/AccountDetailPage.tsx",
+      "target": "file:src/api/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/AccountDetailPage.tsx",
+      "target": "file:src/components/Badge.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/AccountDetailPage.tsx",
+      "target": "file:src/components/Banner.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/AccountDetailPage.tsx",
+      "target": "file:src/components/Money.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/AccountDetailPage.tsx",
+      "target": "file:src/components/Spinner.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/AccountDetailPage.tsx",
+      "target": "file:src/hooks/useAccounts.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/AccountDetailPage.tsx",
+      "target": "file:src/lib/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:src/api/accounts.ts:getAccounts",
+      "target": "function:src/api/client.ts:request",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/api/accounts.ts:getAccount",
+      "target": "function:src/api/client.ts:request",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/api/accounts.ts:createAccount",
+      "target": "function:src/api/client.ts:request",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/api/accounts.ts:getAccountTransactions",
+      "target": "function:src/api/client.ts:request",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/api/transactions.ts:deposit",
+      "target": "function:src/api/client.ts:request",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/api/transactions.ts:withdraw",
+      "target": "function:src/api/client.ts:request",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/api/transactions.ts:transfer",
+      "target": "function:src/api/client.ts:request",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/hooks/useAccounts.ts:useAccounts",
+      "target": "function:src/api/accounts.ts:getAccounts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/hooks/useAccounts.ts:useAccount",
+      "target": "function:src/api/accounts.ts:getAccount",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/hooks/useAccounts.ts:useAccountTransactions",
+      "target": "function:src/api/accounts.ts:getAccountTransactions",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/hooks/useAccounts.ts:useCreateAccount",
+      "target": "function:src/api/accounts.ts:createAccount",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/hooks/useTransactions.ts:useDeposit",
+      "target": "function:src/api/transactions.ts:deposit",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/hooks/useTransactions.ts:useWithdraw",
+      "target": "function:src/api/transactions.ts:withdraw",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/hooks/useTransactions.ts:useTransfer",
+      "target": "function:src/api/transactions.ts:transfer",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/AccountDetailPage.tsx:AccountDetailPage",
+      "target": "function:src/hooks/useAccounts.ts:useAccount",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/AccountDetailPage.tsx:AccountDetailPage",
+      "target": "function:src/hooks/useAccounts.ts:useAccountTransactions",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/AccountDetailPage.tsx:AccountDetailPage",
+      "target": "function:src/lib/format.ts:formatDateTime",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/AccountDetailPage.tsx:AccountDetailPage",
+      "target": "function:src/components/Badge.tsx:TypeBadge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:src/pages/AccountDetailPage.tsx:AccountDetailPage",
+      "target": "function:src/components/Badge.tsx:StatusBadge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:src/pages/AccountDetailPage.tsx:AccountDetailPage",
+      "target": "function:src/components/Money.tsx:Money",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:src/pages/AccountDetailPage.tsx:AccountDetailPage",
+      "target": "function:src/components/Spinner.tsx:Spinner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:src/pages/AccountDetailPage.tsx:AccountDetailPage",
+      "target": "function:src/components/Banner.tsx:ErrorBanner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/Banner.tsx",
+      "target": "function:src/components/Banner.tsx:ErrorBanner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/Banner.tsx",
+      "target": "function:src/components/Banner.tsx:ErrorBanner",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/Banner.tsx",
+      "target": "function:src/components/Banner.tsx:SuccessBanner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/Banner.tsx",
+      "target": "function:src/components/Banner.tsx:SuccessBanner",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/Field.tsx",
+      "target": "function:src/components/Field.tsx:Field",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/Field.tsx",
+      "target": "function:src/components/Field.tsx:Field",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/SingleAccountTxnForm.tsx",
+      "target": "function:src/components/SingleAccountTxnForm.tsx:SingleAccountTxnForm",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/SingleAccountTxnForm.tsx",
+      "target": "function:src/components/SingleAccountTxnForm.tsx:SingleAccountTxnForm",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/Spinner.tsx",
+      "target": "function:src/components/Spinner.tsx:Spinner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/Spinner.tsx",
+      "target": "function:src/components/Spinner.tsx:Spinner",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/pages/CreateAccountPage.tsx",
+      "target": "function:src/pages/CreateAccountPage.tsx:CreateAccountPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/CreateAccountPage.tsx",
+      "target": "function:src/pages/CreateAccountPage.tsx:CreateAccountPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/pages/DepositPage.tsx",
+      "target": "function:src/pages/DepositPage.tsx:DepositPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/DepositPage.tsx",
+      "target": "function:src/pages/DepositPage.tsx:DepositPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/pages/WithdrawPage.tsx",
+      "target": "function:src/pages/WithdrawPage.tsx:WithdrawPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/WithdrawPage.tsx",
+      "target": "function:src/pages/WithdrawPage.tsx:WithdrawPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/SingleAccountTxnForm.tsx",
+      "target": "file:src/api/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/SingleAccountTxnForm.tsx",
+      "target": "file:src/components/AccountSelect.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/SingleAccountTxnForm.tsx",
+      "target": "file:src/components/Banner.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/SingleAccountTxnForm.tsx",
+      "target": "file:src/components/Field.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/SingleAccountTxnForm.tsx",
+      "target": "file:src/lib/validation.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/CreateAccountPage.tsx",
+      "target": "file:src/components/Banner.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/CreateAccountPage.tsx",
+      "target": "file:src/components/Field.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/CreateAccountPage.tsx",
+      "target": "file:src/hooks/useAccounts.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/CreateAccountPage.tsx",
+      "target": "file:src/lib/validation.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/DepositPage.tsx",
+      "target": "file:src/components/Banner.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/DepositPage.tsx",
+      "target": "file:src/components/Money.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/DepositPage.tsx",
+      "target": "file:src/components/SingleAccountTxnForm.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/DepositPage.tsx",
+      "target": "file:src/components/Spinner.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/DepositPage.tsx",
+      "target": "file:src/hooks/useAccounts.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/DepositPage.tsx",
+      "target": "file:src/hooks/useTransactions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/DepositPage.tsx",
+      "target": "file:src/lib/validation.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/WithdrawPage.tsx",
+      "target": "file:src/components/Banner.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/WithdrawPage.tsx",
+      "target": "file:src/components/Money.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/WithdrawPage.tsx",
+      "target": "file:src/components/SingleAccountTxnForm.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/WithdrawPage.tsx",
+      "target": "file:src/components/Spinner.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/WithdrawPage.tsx",
+      "target": "file:src/hooks/useAccounts.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/WithdrawPage.tsx",
+      "target": "file:src/hooks/useTransactions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/WithdrawPage.tsx",
+      "target": "file:src/lib/validation.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:src/pages/CreateAccountPage.tsx:CreateAccountPage",
+      "target": "function:src/hooks/useAccounts.ts:useCreateAccount",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/DepositPage.tsx:DepositPage",
+      "target": "function:src/hooks/useAccounts.ts:useAccounts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/DepositPage.tsx:DepositPage",
+      "target": "function:src/hooks/useTransactions.ts:useDeposit",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/WithdrawPage.tsx:WithdrawPage",
+      "target": "function:src/hooks/useAccounts.ts:useAccounts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/WithdrawPage.tsx:WithdrawPage",
+      "target": "function:src/hooks/useTransactions.ts:useWithdraw",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/components/SingleAccountTxnForm.tsx:SingleAccountTxnForm",
+      "target": "function:src/components/Banner.tsx:ErrorBanner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:src/components/SingleAccountTxnForm.tsx:SingleAccountTxnForm",
+      "target": "function:src/components/Field.tsx:Field",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:src/components/SingleAccountTxnForm.tsx:SingleAccountTxnForm",
+      "target": "function:src/components/AccountSelect.tsx:AccountSelect",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:src/pages/CreateAccountPage.tsx:CreateAccountPage",
+      "target": "function:src/components/Field.tsx:Field",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:src/pages/CreateAccountPage.tsx:CreateAccountPage",
+      "target": "function:src/components/Banner.tsx:ErrorBanner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:src/pages/DepositPage.tsx:DepositPage",
+      "target": "function:src/components/SingleAccountTxnForm.tsx:SingleAccountTxnForm",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:src/pages/DepositPage.tsx:DepositPage",
+      "target": "function:src/components/Spinner.tsx:Spinner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:src/pages/DepositPage.tsx:DepositPage",
+      "target": "function:src/components/Banner.tsx:ErrorBanner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:src/pages/DepositPage.tsx:DepositPage",
+      "target": "function:src/components/Banner.tsx:SuccessBanner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:src/pages/DepositPage.tsx:DepositPage",
+      "target": "function:src/components/Money.tsx:Money",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:src/pages/WithdrawPage.tsx:WithdrawPage",
+      "target": "function:src/components/SingleAccountTxnForm.tsx:SingleAccountTxnForm",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:src/pages/WithdrawPage.tsx:WithdrawPage",
+      "target": "function:src/components/Spinner.tsx:Spinner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:src/pages/WithdrawPage.tsx:WithdrawPage",
+      "target": "function:src/components/Banner.tsx:ErrorBanner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:src/pages/WithdrawPage.tsx:WithdrawPage",
+      "target": "function:src/components/Banner.tsx:SuccessBanner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:src/pages/WithdrawPage.tsx:WithdrawPage",
+      "target": "function:src/components/Money.tsx:Money",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/AccountSelect.tsx",
+      "target": "file:src/api/types.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/AccountSelect.tsx",
+      "target": "file:src/lib/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/Money.tsx",
+      "target": "file:src/lib/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/AccountsPage.tsx",
+      "target": "file:src/components/Banner.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/AccountsPage.tsx",
+      "target": "file:src/components/Money.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/AccountsPage.tsx",
+      "target": "file:src/components/Spinner.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/AccountsPage.tsx",
+      "target": "file:src/hooks/useAccounts.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/AccountsPage.tsx",
+      "target": "file:src/lib/format.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/TransferPage.tsx",
+      "target": "file:src/components/AccountSelect.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/TransferPage.tsx",
+      "target": "file:src/components/Banner.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/TransferPage.tsx",
+      "target": "file:src/components/Field.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/TransferPage.tsx",
+      "target": "file:src/components/Money.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/TransferPage.tsx",
+      "target": "file:src/components/Spinner.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/TransferPage.tsx",
+      "target": "file:src/hooks/useAccounts.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/TransferPage.tsx",
+      "target": "file:src/hooks/useTransactions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/pages/TransferPage.tsx",
+      "target": "file:src/lib/validation.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/AccountSelect.tsx",
+      "target": "function:src/components/AccountSelect.tsx:AccountSelect",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/Money.tsx",
+      "target": "function:src/components/Money.tsx:Money",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/format.ts",
+      "target": "function:src/lib/format.ts:formatMoney",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/format.ts",
+      "target": "function:src/lib/format.ts:formatSignedMoney",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/format.ts",
+      "target": "function:src/lib/format.ts:formatDateTime",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/AccountsPage.tsx",
+      "target": "function:src/pages/AccountsPage.tsx:AccountsPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/pages/TransferPage.tsx",
+      "target": "function:src/pages/TransferPage.tsx:TransferPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/AccountSelect.tsx",
+      "target": "function:src/components/AccountSelect.tsx:AccountSelect",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/Money.tsx",
+      "target": "function:src/components/Money.tsx:Money",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/format.ts",
+      "target": "function:src/lib/format.ts:formatMoney",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/format.ts",
+      "target": "function:src/lib/format.ts:formatSignedMoney",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/format.ts",
+      "target": "function:src/lib/format.ts:formatDateTime",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/pages/AccountsPage.tsx",
+      "target": "function:src/pages/AccountsPage.tsx:AccountsPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/pages/TransferPage.tsx",
+      "target": "function:src/pages/TransferPage.tsx:TransferPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/components/AccountSelect.tsx:AccountSelect",
+      "target": "function:src/lib/format.ts:formatMoney",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/components/Money.tsx:Money",
+      "target": "function:src/lib/format.ts:formatMoney",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/components/Money.tsx:Money",
+      "target": "function:src/lib/format.ts:formatSignedMoney",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/AccountsPage.tsx:AccountsPage",
+      "target": "function:src/hooks/useAccounts.ts:useAccounts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/AccountsPage.tsx:AccountsPage",
+      "target": "function:src/lib/format.ts:formatDateTime",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/TransferPage.tsx:TransferPage",
+      "target": "function:src/hooks/useAccounts.ts:useAccounts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/TransferPage.tsx:TransferPage",
+      "target": "function:src/hooks/useTransactions.ts:useTransfer",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/pages/AccountsPage.tsx:AccountsPage",
+      "target": "function:src/components/Money.tsx:Money",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:src/pages/AccountsPage.tsx:AccountsPage",
+      "target": "function:src/components/Spinner.tsx:Spinner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:src/pages/AccountsPage.tsx:AccountsPage",
+      "target": "function:src/components/Banner.tsx:ErrorBanner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:src/pages/TransferPage.tsx:TransferPage",
+      "target": "function:src/components/AccountSelect.tsx:AccountSelect",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:src/pages/TransferPage.tsx:TransferPage",
+      "target": "function:src/components/Field.tsx:Field",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:src/pages/TransferPage.tsx:TransferPage",
+      "target": "function:src/components/Spinner.tsx:Spinner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:src/pages/TransferPage.tsx:TransferPage",
+      "target": "function:src/components/Banner.tsx:ErrorBanner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:src/pages/TransferPage.tsx:TransferPage",
+      "target": "function:src/components/Banner.tsx:SuccessBanner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "function:src/pages/TransferPage.tsx:TransferPage",
+      "target": "function:src/components/Money.tsx:Money",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/App.tsx",
+      "target": "file:src/components/Layout.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.tsx",
+      "target": "file:src/pages/AccountDetailPage.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.tsx",
+      "target": "file:src/pages/AccountsPage.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.tsx",
+      "target": "file:src/pages/CreateAccountPage.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.tsx",
+      "target": "file:src/pages/DepositPage.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.tsx",
+      "target": "file:src/pages/TransferPage.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.tsx",
+      "target": "file:src/pages/WithdrawPage.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main.tsx",
+      "target": "file:src/App.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main.tsx",
+      "target": "file:src/index.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/Layout.tsx",
+      "target": "function:src/components/Layout.tsx:Layout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/Layout.tsx",
+      "target": "function:src/components/Layout.tsx:Layout",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "config:package.json",
+      "target": "file:src/main.tsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tsconfig.json",
+      "target": "file:src/main.tsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/main.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/App.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:CLAUDE.md",
+      "target": "document:README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:index.html",
+      "target": "file:src/main.tsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:docs/business/business-requirements.md",
+      "target": "document:docs/business/user-personas.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/business-requirements.md",
+      "target": "document:docs/business/workflows.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/user-personas.md",
+      "target": "document:docs/business/workflows.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/business-requirements.md",
+      "target": "file:src/pages/AccountsPage.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/business-requirements.md",
+      "target": "file:src/pages/AccountDetailPage.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/business-requirements.md",
+      "target": "file:src/pages/CreateAccountPage.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/business-requirements.md",
+      "target": "file:src/pages/DepositPage.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/business-requirements.md",
+      "target": "file:src/pages/WithdrawPage.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/business-requirements.md",
+      "target": "file:src/pages/TransferPage.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/business-requirements.md",
+      "target": "file:src/main.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/business-requirements.md",
+      "target": "file:src/api/client.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/business-requirements.md",
+      "target": "file:src/components/Banner.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/workflows.md",
+      "target": "file:src/pages/CreateAccountPage.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/workflows.md",
+      "target": "file:src/pages/DepositPage.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/workflows.md",
+      "target": "file:src/pages/WithdrawPage.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/workflows.md",
+      "target": "file:src/pages/TransferPage.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/workflows.md",
+      "target": "file:src/pages/AccountDetailPage.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/workflows.md",
+      "target": "file:src/components/SingleAccountTxnForm.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/business/user-personas.md",
+      "target": "file:src/api/client.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/domain/business-rules.md",
+      "target": "file:src/lib/validation.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/domain/domain-glossary.md",
+      "target": "file:src/pages/AccountDetailPage.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/domain/domain-glossary.md",
+      "target": "file:src/api/types.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/domain/domain-model.md",
+      "target": "file:src/api/types.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/domain/business-rules.md",
+      "target": "document:docs/domain/domain-glossary.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/domain/domain-glossary.md",
+      "target": "document:docs/domain/business-rules.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/domain/domain-model.md",
+      "target": "document:docs/domain/domain-glossary.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/domain/domain-model.md",
+      "target": "document:docs/domain/business-rules.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/tech/current-architecture.md",
+      "target": "file:src/App.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/tech/current-architecture.md",
+      "target": "file:src/main.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/tech/current-architecture.md",
+      "target": "config:vite.config.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/tech/current-architecture.md",
+      "target": "file:src/api/client.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/tech/current-architecture.md",
+      "target": "file:src/lib/format.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/tech/current-architecture.md",
+      "target": "file:src/pages/AccountDetailPage.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/tech/current-architecture.md",
+      "target": "document:docs/domain/domain-model.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/tech/current-architecture.md",
+      "target": "document:docs/domain/business-rules.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/tech/integrations.md",
+      "target": "file:src/main.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/tech/integrations.md",
+      "target": "config:vite.config.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/tech/integrations.md",
+      "target": "file:src/api/client.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:vite.config.ts",
+      "target": "file:src/main.tsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:.env.example",
+      "target": "config:vite.config.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:package.json",
+      "target": "config:vite.config.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:pages",
+      "name": "Pages",
+      "description": "Route-level page components — AccountsPage, AccountDetailPage, CreateAccountPage, DepositPage, WithdrawPage, and TransferPage — that compose hooks and shared UI components into each screen of the banking app."
+    },
+    {
+      "id": "layer:components",
+      "name": "UI Components",
+      "description": "Reusable presentational and form-building components — Layout, Money, Badge, Field, Banner, Spinner, AccountSelect, and SingleAccountTxnForm — shared across the page layer for rendering, feedback, and form input."
+    },
+    {
+      "id": "layer:service",
+      "name": "Service Layer (Hooks)",
+      "description": "TanStack Query hooks — useAccounts and useTransactions — that wrap the API client, manage query caching and mutation invalidation, and sit between the page layer and the API client."
+    },
+    {
+      "id": "layer:api",
+      "name": "API Client",
+      "description": "Thin REST client and domain type definitions for the bank-harness backend — client.ts's envelope-unwrapping fetch wrapper, accounts.ts and transactions.ts endpoint calls, and the shared DTO types they use."
+    },
+    {
+      "id": "layer:utility",
+      "name": "Utility Layer",
+      "description": "Shared formatting and validation helpers — format.ts for money/date display and validation.ts's Zod schemas mirroring backend rules — consumed by pages and components alike."
+    },
+    {
+      "id": "layer:app-shell",
+      "name": "Application Shell & Bootstrap",
+      "description": "The SPA's entry point and scaffolding — main.tsx's QueryClient/React root setup, App.tsx's route table, index.html's mount point, global design-token CSS, and the Vite env type declarations."
+    },
+    {
+      "id": "layer:config",
+      "name": "Build & Configuration",
+      "description": "Project-level build and tooling configuration — npm manifest, TypeScript and Vite config, the incremental build cache, environment variable template, and the skills lockfile."
+    },
+    {
+      "id": "layer:documentation",
+      "name": "Documentation",
+      "description": "Onboarding and domain documentation for the front end — the top-level README and CLAUDE.md, the generated docs/business, docs/domain, and docs/tech onboarding set, and the prep-codebase slash command that produced them."
+    }
+  ]
+}

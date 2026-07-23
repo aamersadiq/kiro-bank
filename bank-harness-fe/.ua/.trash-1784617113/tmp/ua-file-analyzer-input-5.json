@@ -1,0 +1,21 @@
+{
+  "projectRoot": "C:/Dev/dius/bank-harness-fe",
+  "batchFiles": [
+    {"path": ".env.example", "language": "config", "sizeLines": 10, "fileCategory": "config"},
+    {"path": "CLAUDE.md", "language": "markdown", "sizeLines": 42, "fileCategory": "docs"},
+    {"path": "README.md", "language": "markdown", "sizeLines": 105, "fileCategory": "docs"},
+    {"path": "index.html", "language": "html", "sizeLines": 12, "fileCategory": "markup"},
+    {"path": "package.json", "language": "json", "sizeLines": 30, "fileCategory": "config"},
+    {"path": "skills-lock.json", "language": "json", "sizeLines": 11, "fileCategory": "config"},
+    {"path": "tsconfig.json", "language": "json", "sizeLines": 22, "fileCategory": "config"}
+  ],
+  "batchImportData": {
+    ".env.example": [],
+    "CLAUDE.md": [],
+    "README.md": [],
+    "index.html": [],
+    "package.json": [],
+    "skills-lock.json": [],
+    "tsconfig.json": []
+  }
+}

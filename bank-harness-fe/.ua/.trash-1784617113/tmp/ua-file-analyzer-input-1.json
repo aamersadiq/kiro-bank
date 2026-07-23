@@ -1,0 +1,23 @@
+{
+  "projectRoot": "C:/Dev/dius/bank-harness-fe",
+  "batchFiles": [
+    {"path": "src/api/accounts.ts", "language": "typescript", "sizeLines": 12, "fileCategory": "code"},
+    {"path": "src/api/client.ts", "language": "typescript", "sizeLines": 57, "fileCategory": "code"},
+    {"path": "src/api/transactions.ts", "language": "typescript", "sizeLines": 30, "fileCategory": "code"},
+    {"path": "src/api/types.ts", "language": "typescript", "sizeLines": 24, "fileCategory": "code"},
+    {"path": "src/components/Badge.tsx", "language": "typescript", "sizeLines": 9, "fileCategory": "code"},
+    {"path": "src/hooks/useAccounts.ts", "language": "typescript", "sizeLines": 43, "fileCategory": "code"},
+    {"path": "src/hooks/useTransactions.ts", "language": "typescript", "sizeLines": 41, "fileCategory": "code"},
+    {"path": "src/pages/AccountDetailPage.tsx", "language": "typescript", "sizeLines": 107, "fileCategory": "code"}
+  ],
+  "batchImportData": {
+    "src/api/accounts.ts": ["src/api/client.ts", "src/api/types.ts"],
+    "src/api/client.ts": [],
+    "src/api/transactions.ts": ["src/api/client.ts", "src/api/types.ts"],
+    "src/api/types.ts": [],
+    "src/components/Badge.tsx": ["src/api/types.ts"],
+    "src/hooks/useAccounts.ts": ["src/api/accounts.ts"],
+    "src/hooks/useTransactions.ts": ["src/api/transactions.ts", "src/hooks/useAccounts.ts"],
+    "src/pages/AccountDetailPage.tsx": ["src/api/types.ts", "src/components/Badge.tsx", "src/components/Banner.tsx", "src/components/Money.tsx", "src/components/Spinner.tsx", "src/hooks/useAccounts.ts", "src/lib/format.ts"]
+  }
+}

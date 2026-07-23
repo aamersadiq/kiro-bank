@@ -1,0 +1,351 @@
+{
+  "scriptCompleted": true,
+  "directoryGroups": {
+    "src": [
+      "file:src/api/accounts.ts",
+      "file:src/api/client.ts",
+      "file:src/api/transactions.ts",
+      "file:src/api/types.ts",
+      "file:src/components/Badge.tsx",
+      "file:src/hooks/useAccounts.ts",
+      "file:src/hooks/useTransactions.ts",
+      "file:src/pages/AccountDetailPage.tsx",
+      "file:src/components/Banner.tsx",
+      "file:src/components/Field.tsx",
+      "file:src/components/SingleAccountTxnForm.tsx",
+      "file:src/components/Spinner.tsx",
+      "file:src/lib/validation.ts",
+      "file:src/pages/CreateAccountPage.tsx",
+      "file:src/pages/DepositPage.tsx",
+      "file:src/pages/WithdrawPage.tsx",
+      "file:src/components/AccountSelect.tsx",
+      "file:src/components/Money.tsx",
+      "file:src/lib/format.ts",
+      "file:src/pages/AccountsPage.tsx",
+      "file:src/pages/TransferPage.tsx",
+      "file:src/App.tsx",
+      "file:src/components/Layout.tsx",
+      "file:src/main.tsx",
+      "file:src/index.css",
+      "file:src/vite-env.d.ts"
+    ],
+    "example": [
+      "config:.env.example"
+    ],
+    "md": [
+      "document:CLAUDE.md",
+      "document:README.md"
+    ],
+    "html": [
+      "file:index.html"
+    ],
+    "json": [
+      "config:package.json",
+      "config:skills-lock.json",
+      "config:tsconfig.json"
+    ],
+    "docs": [
+      "document:docs/business/business-requirements.md",
+      "document:docs/business/user-personas.md",
+      "document:docs/business/workflows.md",
+      "document:docs/domain/business-rules.md",
+      "document:docs/domain/domain-glossary.md",
+      "document:docs/domain/domain-model.md",
+      "document:docs/tech/current-architecture.md",
+      "document:docs/tech/integrations.md"
+    ],
+    ".claude": [
+      "document:.claude/commands/prep-codebase.md"
+    ],
+    "tsbuildinfo": [
+      "config:tsconfig.tsbuildinfo"
+    ],
+    "config": [
+      "config:vite.config.ts"
+    ]
+  },
+  "nodeTypeGroups": {
+    "file": [
+      "file:src/api/accounts.ts",
+      "file:src/api/client.ts",
+      "file:src/api/transactions.ts",
+      "file:src/api/types.ts",
+      "file:src/components/Badge.tsx",
+      "file:src/hooks/useAccounts.ts",
+      "file:src/hooks/useTransactions.ts",
+      "file:src/pages/AccountDetailPage.tsx",
+      "file:src/components/Banner.tsx",
+      "file:src/components/Field.tsx",
+      "file:src/components/SingleAccountTxnForm.tsx",
+      "file:src/components/Spinner.tsx",
+      "file:src/lib/validation.ts",
+      "file:src/pages/CreateAccountPage.tsx",
+      "file:src/pages/DepositPage.tsx",
+      "file:src/pages/WithdrawPage.tsx",
+      "file:src/components/AccountSelect.tsx",
+      "file:src/components/Money.tsx",
+      "file:src/lib/format.ts",
+      "file:src/pages/AccountsPage.tsx",
+      "file:src/pages/TransferPage.tsx",
+      "file:src/App.tsx",
+      "file:src/components/Layout.tsx",
+      "file:src/main.tsx",
+      "file:index.html",
+      "file:src/index.css",
+      "file:src/vite-env.d.ts"
+    ],
+    "config": [
+      "config:.env.example",
+      "config:package.json",
+      "config:skills-lock.json",
+      "config:tsconfig.json",
+      "config:tsconfig.tsbuildinfo",
+      "config:vite.config.ts"
+    ],
+    "document": [
+      "document:CLAUDE.md",
+      "document:README.md",
+      "document:docs/business/business-requirements.md",
+      "document:docs/business/user-personas.md",
+      "document:docs/business/workflows.md",
+      "document:docs/domain/business-rules.md",
+      "document:docs/domain/domain-glossary.md",
+      "document:docs/domain/domain-model.md",
+      "document:.claude/commands/prep-codebase.md",
+      "document:docs/tech/current-architecture.md",
+      "document:docs/tech/integrations.md"
+    ]
+  },
+  "crossCategoryEdges": [
+    {
+      "fromType": "config",
+      "toType": "file",
+      "edgeType": "configures",
+      "count": 3
+    },
+    {
+      "fromType": "document",
+      "toType": "file",
+      "edgeType": "documents",
+      "count": 29
+    },
+    {
+      "fromType": "document",
+      "toType": "config",
+      "edgeType": "documents",
+      "count": 2
+    }
+  ],
+  "interGroupImports": [],
+  "intraGroupDensity": {
+    "src": {
+      "internalEdges": 63,
+      "totalEdges": 63,
+      "density": 1
+    },
+    "example": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    },
+    "md": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    },
+    "html": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    },
+    "json": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    },
+    "docs": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    },
+    ".claude": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    },
+    "tsbuildinfo": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    },
+    "config": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    }
+  },
+  "patternMatches": {
+    "docs": "documentation",
+    ".claude": "documentation",
+    "config": "config"
+  },
+  "fileLevelPattern": {
+    "config:.env.example": "config",
+    "document:CLAUDE.md": "documentation",
+    "document:README.md": "documentation",
+    "config:package.json": "config",
+    "config:skills-lock.json": "config",
+    "config:tsconfig.json": "config",
+    "document:docs/business/business-requirements.md": "documentation",
+    "document:docs/business/user-personas.md": "documentation",
+    "document:docs/business/workflows.md": "documentation",
+    "document:docs/domain/business-rules.md": "documentation",
+    "document:docs/domain/domain-glossary.md": "documentation",
+    "document:docs/domain/domain-model.md": "documentation",
+    "document:.claude/commands/prep-codebase.md": "documentation",
+    "document:docs/tech/current-architecture.md": "documentation",
+    "document:docs/tech/integrations.md": "documentation",
+    "file:src/vite-env.d.ts": "types",
+    "config:tsconfig.tsbuildinfo": "config",
+    "config:vite.config.ts": "config"
+  },
+  "deploymentTopology": {
+    "hasDockerfile": false,
+    "hasCompose": false,
+    "hasK8s": false,
+    "hasTerraform": false,
+    "hasCI": false,
+    "infraFiles": []
+  },
+  "dataPipeline": {
+    "schemaFiles": [],
+    "migrationFiles": [],
+    "dataModelFiles": [],
+    "apiHandlerFiles": []
+  },
+  "docCoverage": {
+    "groupsWithDocs": 3,
+    "totalGroups": 9,
+    "coverageRatio": 0.33,
+    "undocumentedGroups": [
+      "src",
+      "example",
+      "html",
+      "json",
+      "tsbuildinfo",
+      "config"
+    ]
+  },
+  "dependencyDirection": [],
+  "fileStats": {
+    "totalFileNodes": 44,
+    "filesPerGroup": {
+      "src": 26,
+      "example": 1,
+      "md": 2,
+      "html": 1,
+      "json": 3,
+      "docs": 8,
+      ".claude": 1,
+      "tsbuildinfo": 1,
+      "config": 1
+    },
+    "nodeTypeCounts": {
+      "file": 27,
+      "config": 6,
+      "document": 11
+    }
+  },
+  "fileFanIn": {
+    "file:src/api/accounts.ts": 1,
+    "file:src/api/client.ts": 2,
+    "file:src/api/transactions.ts": 1,
+    "file:src/api/types.ts": 6,
+    "file:src/components/Badge.tsx": 1,
+    "file:src/hooks/useAccounts.ts": 7,
+    "file:src/hooks/useTransactions.ts": 3,
+    "file:src/pages/AccountDetailPage.tsx": 1,
+    "file:src/components/Banner.tsx": 7,
+    "file:src/components/Field.tsx": 3,
+    "file:src/components/SingleAccountTxnForm.tsx": 2,
+    "file:src/components/Spinner.tsx": 5,
+    "file:src/lib/validation.ts": 5,
+    "file:src/pages/CreateAccountPage.tsx": 1,
+    "file:src/pages/DepositPage.tsx": 1,
+    "file:src/pages/WithdrawPage.tsx": 1,
+    "file:src/components/AccountSelect.tsx": 2,
+    "file:src/components/Money.tsx": 5,
+    "file:src/lib/format.ts": 4,
+    "file:src/pages/AccountsPage.tsx": 1,
+    "file:src/pages/TransferPage.tsx": 1,
+    "file:src/App.tsx": 1,
+    "file:src/components/Layout.tsx": 1,
+    "file:src/main.tsx": 0,
+    "config:.env.example": 0,
+    "document:CLAUDE.md": 0,
+    "document:README.md": 0,
+    "file:index.html": 0,
+    "config:package.json": 0,
+    "config:skills-lock.json": 0,
+    "config:tsconfig.json": 0,
+    "document:docs/business/business-requirements.md": 0,
+    "document:docs/business/user-personas.md": 0,
+    "document:docs/business/workflows.md": 0,
+    "document:docs/domain/business-rules.md": 0,
+    "document:docs/domain/domain-glossary.md": 0,
+    "document:docs/domain/domain-model.md": 0,
+    "document:.claude/commands/prep-codebase.md": 0,
+    "document:docs/tech/current-architecture.md": 0,
+    "document:docs/tech/integrations.md": 0,
+    "file:src/index.css": 1,
+    "file:src/vite-env.d.ts": 0,
+    "config:tsconfig.tsbuildinfo": 0,
+    "config:vite.config.ts": 0
+  },
+  "fileFanOut": {
+    "file:src/api/accounts.ts": 2,
+    "file:src/api/client.ts": 0,
+    "file:src/api/transactions.ts": 2,
+    "file:src/api/types.ts": 0,
+    "file:src/components/Badge.tsx": 1,
+    "file:src/hooks/useAccounts.ts": 1,
+    "file:src/hooks/useTransactions.ts": 2,
+    "file:src/pages/AccountDetailPage.tsx": 7,
+    "file:src/components/Banner.tsx": 0,
+    "file:src/components/Field.tsx": 0,
+    "file:src/components/SingleAccountTxnForm.tsx": 5,
+    "file:src/components/Spinner.tsx": 0,
+    "file:src/lib/validation.ts": 0,
+    "file:src/pages/CreateAccountPage.tsx": 4,
+    "file:src/pages/DepositPage.tsx": 7,
+    "file:src/pages/WithdrawPage.tsx": 7,
+    "file:src/components/AccountSelect.tsx": 2,
+    "file:src/components/Money.tsx": 1,
+    "file:src/lib/format.ts": 0,
+    "file:src/pages/AccountsPage.tsx": 5,
+    "file:src/pages/TransferPage.tsx": 8,
+    "file:src/App.tsx": 7,
+    "file:src/components/Layout.tsx": 0,
+    "file:src/main.tsx": 2,
+    "config:.env.example": 0,
+    "document:CLAUDE.md": 0,
+    "document:README.md": 0,
+    "file:index.html": 0,
+    "config:package.json": 0,
+    "config:skills-lock.json": 0,
+    "config:tsconfig.json": 0,
+    "document:docs/business/business-requirements.md": 0,
+    "document:docs/business/user-personas.md": 0,
+    "document:docs/business/workflows.md": 0,
+    "document:docs/domain/business-rules.md": 0,
+    "document:docs/domain/domain-glossary.md": 0,
+    "document:docs/domain/domain-model.md": 0,
+    "document:.claude/commands/prep-codebase.md": 0,
+    "document:docs/tech/current-architecture.md": 0,
+    "document:docs/tech/integrations.md": 0,
+    "file:src/index.css": 0,
+    "file:src/vite-env.d.ts": 0,
+    "config:tsconfig.tsbuildinfo": 0,
+    "config:vite.config.ts": 0
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "scriptCompleted": true,
+  "stats": {
+    "filesScanned": 44,
+    "filesWithImports": 16,
+    "totalEdges": 63
+  },
+  "importMap": {
+    ".claude/commands/prep-codebase.md": [],
+    ".env.example": [],
+    "CLAUDE.md": [],
+    "README.md": [],
+    "docs/business/business-requirements.md": [],
+    "docs/business/user-personas.md": [],
+    "docs/business/workflows.md": [],
+    "docs/domain/business-rules.md": [],
+    "docs/domain/domain-glossary.md": [],
+    "docs/domain/domain-model.md": [],
+    "docs/tech/current-architecture.md": [],
+    "docs/tech/integrations.md": [],
+    "index.html": [],
+    "package.json": [],
+    "skills-lock.json": [],
+    "src/App.tsx": [
+      "src/components/Layout.tsx",
+      "src/pages/AccountDetailPage.tsx",
+      "src/pages/AccountsPage.tsx",
+      "src/pages/CreateAccountPage.tsx",
+      "src/pages/DepositPage.tsx",
+      "src/pages/TransferPage.tsx",
+      "src/pages/WithdrawPage.tsx"
+    ],
+    "src/api/accounts.ts": [
+      "src/api/client.ts",
+      "src/api/types.ts"
+    ],
+    "src/api/client.ts": [],
+    "src/api/transactions.ts": [
+      "src/api/client.ts",
+      "src/api/types.ts"
+    ],
+    "src/api/types.ts": [],
+    "src/components/AccountSelect.tsx": [
+      "src/api/types.ts",
+      "src/lib/format.ts"
+    ],
+    "src/components/Badge.tsx": [
+      "src/api/types.ts"
+    ],
+    "src/components/Banner.tsx": [],
+    "src/components/Field.tsx": [],
+    "src/components/Layout.tsx": [],
+    "src/components/Money.tsx": [
+      "src/lib/format.ts"
+    ],
+    "src/components/SingleAccountTxnForm.tsx": [
+      "src/api/types.ts",
+      "src/components/AccountSelect.tsx",
+      "src/components/Banner.tsx",
+      "src/components/Field.tsx",
+      "src/lib/validation.ts"
+    ],
+    "src/components/Spinner.tsx": [],
+    "src/hooks/useAccounts.ts": [
+      "src/api/accounts.ts"
+    ],
+    "src/hooks/useTransactions.ts": [
+      "src/api/transactions.ts",
+      "src/hooks/useAccounts.ts"
+    ],
+    "src/index.css": [],
+    "src/lib/format.ts": [],
+    "src/lib/validation.ts": [],
+    "src/main.tsx": [
+      "src/App.tsx",
+      "src/index.css"
+    ],
+    "src/pages/AccountDetailPage.tsx": [
+      "src/api/types.ts",
+      "src/components/Badge.tsx",
+      "src/components/Banner.tsx",
+      "src/components/Money.tsx",
+      "src/components/Spinner.tsx",
+      "src/hooks/useAccounts.ts",
+      "src/lib/format.ts"
+    ],
+    "src/pages/AccountsPage.tsx": [
+      "src/components/Banner.tsx",
+      "src/components/Money.tsx",
+      "src/components/Spinner.tsx",
+      "src/hooks/useAccounts.ts",
+      "src/lib/format.ts"
+    ],
+    "src/pages/CreateAccountPage.tsx": [
+      "src/components/Banner.tsx",
+      "src/components/Field.tsx",
+      "src/hooks/useAccounts.ts",
+      "src/lib/validation.ts"
+    ],
+    "src/pages/DepositPage.tsx": [
+      "src/components/Banner.tsx",
+      "src/components/Money.tsx",
+      "src/components/SingleAccountTxnForm.tsx",
+      "src/components/Spinner.tsx",
+      "src/hooks/useAccounts.ts",
+      "src/hooks/useTransactions.ts",
+      "src/lib/validation.ts"
+    ],
+    "src/pages/TransferPage.tsx": [
+      "src/components/AccountSelect.tsx",
+      "src/components/Banner.tsx",
+      "src/components/Field.tsx",
+      "src/components/Money.tsx",
+      "src/components/Spinner.tsx",
+      "src/hooks/useAccounts.ts",
+      "src/hooks/useTransactions.ts",
+      "src/lib/validation.ts"
+    ],
+    "src/pages/WithdrawPage.tsx": [
+      "src/components/Banner.tsx",
+      "src/components/Money.tsx",
+      "src/components/SingleAccountTxnForm.tsx",
+      "src/components/Spinner.tsx",
+      "src/hooks/useAccounts.ts",
+      "src/hooks/useTransactions.ts",
+      "src/lib/validation.ts"
+    ],
+    "src/vite-env.d.ts": [],
+    "tsconfig.json": [],
+    "tsconfig.tsbuildinfo": [],
+    "vite.config.ts": []
+  }
+}

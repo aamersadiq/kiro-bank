@@ -1,0 +1,173 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/components/AccountSelect.tsx",
+      "type": "file",
+      "name": "AccountSelect.tsx",
+      "filePath": "src/components/AccountSelect.tsx",
+      "summary": "Reusable <select> input listing bank accounts by name and formatted balance, implemented with forwardRef so it composes with react-hook-form's register().",
+      "tags": ["component", "form", "select", "react-hook-form"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/AccountSelect.tsx:AccountSelect",
+      "type": "function",
+      "name": "AccountSelect",
+      "filePath": "src/components/AccountSelect.tsx",
+      "lineRange": [12, 23],
+      "summary": "Forward-ref select component rendering an option per account, showing the account name and its formatted money balance.",
+      "tags": ["component", "form-control", "forward-ref"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/Money.tsx",
+      "type": "file",
+      "name": "Money.tsx",
+      "filePath": "src/components/Money.tsx",
+      "summary": "Presentational component that renders a numeric monetary value with directional CSS styling and optional signed (+/-) formatting for transaction rows.",
+      "tags": ["component", "presentation", "formatting", "money"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/Money.tsx:Money",
+      "type": "function",
+      "name": "Money",
+      "filePath": "src/components/Money.tsx",
+      "lineRange": [10, 14],
+      "summary": "Renders a <span> with a formatted money string and a positive/negative/zero tone class derived from the numeric value.",
+      "tags": ["component", "formatting", "money"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/format.ts",
+      "type": "file",
+      "name": "format.ts",
+      "filePath": "src/lib/format.ts",
+      "summary": "Formatting utilities for currency and date/time display, centralizing the app's '$' money convention and locale-aware date formatting.",
+      "tags": ["utility", "formatting", "money", "date"],
+      "complexity": "simple",
+      "languageNotes": "Uses a module-level Intl.NumberFormat instance so the formatter is created once and reused across calls."
+    },
+    {
+      "id": "function:src/lib/format.ts:formatMoney",
+      "type": "function",
+      "name": "formatMoney",
+      "filePath": "src/lib/format.ts",
+      "lineRange": [9, 11],
+      "summary": "Formats a number as a two-decimal, dollar-sign-prefixed string, matching the backend Money value object's display convention.",
+      "tags": ["utility", "formatting", "money"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/format.ts:formatSignedMoney",
+      "type": "function",
+      "name": "formatSignedMoney",
+      "filePath": "src/lib/format.ts",
+      "lineRange": [14, 17],
+      "summary": "Wraps formatMoney to prepend an explicit +/- sign, used for transaction rows showing debits and credits.",
+      "tags": ["utility", "formatting", "money"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/format.ts:formatDateTime",
+      "type": "function",
+      "name": "formatDateTime",
+      "filePath": "src/lib/format.ts",
+      "lineRange": [19, 24],
+      "summary": "Formats an ISO date string into a locale-aware medium-date / short-time display string.",
+      "tags": ["utility", "formatting", "date"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/pages/AccountsPage.tsx",
+      "type": "file",
+      "name": "AccountsPage.tsx",
+      "filePath": "src/pages/AccountsPage.tsx",
+      "summary": "Accounts list page rendering all bank accounts in a table with balance and creation date, plus links to account detail and account creation; handles loading, error, and empty states.",
+      "tags": ["page", "route-component", "data-fetching", "table"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/pages/AccountsPage.tsx:AccountsPage",
+      "type": "function",
+      "name": "AccountsPage",
+      "filePath": "src/pages/AccountsPage.tsx",
+      "lineRange": [8, 71],
+      "summary": "Route component that fetches accounts via useAccounts and renders loading, error, empty, and populated table states with links to account details.",
+      "tags": ["page", "component", "data-fetching"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/pages/TransferPage.tsx",
+      "type": "file",
+      "name": "TransferPage.tsx",
+      "filePath": "src/pages/TransferPage.tsx",
+      "summary": "Transfer-money page providing a Zod-validated react-hook-form to move funds between two accounts, pre-filling account selections from query-string params and reporting success or failure via banners.",
+      "tags": ["page", "route-component", "form", "validation", "mutation"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/pages/TransferPage.tsx:TransferPage",
+      "type": "function",
+      "name": "TransferPage",
+      "filePath": "src/pages/TransferPage.tsx",
+      "lineRange": [13, 124],
+      "summary": "Route component that manages the transfer form: reads query-string defaults for account selection, validates input with a Zod schema via react-hook-form, submits via the useTransfer mutation, and resets the form on success.",
+      "tags": ["page", "form", "validation", "mutation"],
+      "complexity": "moderate",
+      "languageNotes": "Uses zodResolver to bridge a Zod schema into react-hook-form's validation pipeline."
+    }
+  ],
+  "edges": [
+    { "source": "file:src/components/AccountSelect.tsx", "target": "file:src/api/types.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/AccountSelect.tsx", "target": "file:src/lib/format.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/components/Money.tsx", "target": "file:src/lib/format.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/pages/AccountsPage.tsx", "target": "file:src/components/Banner.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/pages/AccountsPage.tsx", "target": "file:src/components/Money.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/pages/AccountsPage.tsx", "target": "file:src/components/Spinner.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/pages/AccountsPage.tsx", "target": "file:src/hooks/useAccounts.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/pages/AccountsPage.tsx", "target": "file:src/lib/format.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/pages/TransferPage.tsx", "target": "file:src/components/AccountSelect.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/pages/TransferPage.tsx", "target": "file:src/components/Banner.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/pages/TransferPage.tsx", "target": "file:src/components/Field.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/pages/TransferPage.tsx", "target": "file:src/components/Money.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/pages/TransferPage.tsx", "target": "file:src/components/Spinner.tsx", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/pages/TransferPage.tsx", "target": "file:src/hooks/useAccounts.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/pages/TransferPage.tsx", "target": "file:src/hooks/useTransactions.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+    { "source": "file:src/pages/TransferPage.tsx", "target": "file:src/lib/validation.ts", "type": "imports", "direction": "forward", "weight": 0.7 },
+
+    { "source": "file:src/components/AccountSelect.tsx", "target": "function:src/components/AccountSelect.tsx:AccountSelect", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/components/Money.tsx", "target": "function:src/components/Money.tsx:Money", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/lib/format.ts", "target": "function:src/lib/format.ts:formatMoney", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/lib/format.ts", "target": "function:src/lib/format.ts:formatSignedMoney", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/lib/format.ts", "target": "function:src/lib/format.ts:formatDateTime", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/pages/AccountsPage.tsx", "target": "function:src/pages/AccountsPage.tsx:AccountsPage", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "file:src/pages/TransferPage.tsx", "target": "function:src/pages/TransferPage.tsx:TransferPage", "type": "contains", "direction": "forward", "weight": 1.0 },
+
+    { "source": "file:src/components/AccountSelect.tsx", "target": "function:src/components/AccountSelect.tsx:AccountSelect", "type": "exports", "direction": "forward", "weight": 0.8 },
+    { "source": "file:src/components/Money.tsx", "target": "function:src/components/Money.tsx:Money", "type": "exports", "direction": "forward", "weight": 0.8 },
+    { "source": "file:src/lib/format.ts", "target": "function:src/lib/format.ts:formatMoney", "type": "exports", "direction": "forward", "weight": 0.8 },
+    { "source": "file:src/lib/format.ts", "target": "function:src/lib/format.ts:formatSignedMoney", "type": "exports", "direction": "forward", "weight": 0.8 },
+    { "source": "file:src/lib/format.ts", "target": "function:src/lib/format.ts:formatDateTime", "type": "exports", "direction": "forward", "weight": 0.8 },
+    { "source": "file:src/pages/AccountsPage.tsx", "target": "function:src/pages/AccountsPage.tsx:AccountsPage", "type": "exports", "direction": "forward", "weight": 0.8 },
+    { "source": "file:src/pages/TransferPage.tsx", "target": "function:src/pages/TransferPage.tsx:TransferPage", "type": "exports", "direction": "forward", "weight": 0.8 },
+
+    { "source": "function:src/components/AccountSelect.tsx:AccountSelect", "target": "function:src/lib/format.ts:formatMoney", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/components/Money.tsx:Money", "target": "function:src/lib/format.ts:formatMoney", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/components/Money.tsx:Money", "target": "function:src/lib/format.ts:formatSignedMoney", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/pages/AccountsPage.tsx:AccountsPage", "target": "function:src/hooks/useAccounts.ts:useAccounts", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/pages/AccountsPage.tsx:AccountsPage", "target": "function:src/lib/format.ts:formatDateTime", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/pages/TransferPage.tsx:TransferPage", "target": "function:src/hooks/useAccounts.ts:useAccounts", "type": "calls", "direction": "forward", "weight": 0.8 },
+    { "source": "function:src/pages/TransferPage.tsx:TransferPage", "target": "function:src/hooks/useTransactions.ts:useTransfer", "type": "calls", "direction": "forward", "weight": 0.8 },
+
+    { "source": "function:src/pages/AccountsPage.tsx:AccountsPage", "target": "function:src/components/Money.tsx:Money", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "function:src/pages/AccountsPage.tsx:AccountsPage", "target": "function:src/components/Spinner.tsx:Spinner", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "function:src/pages/AccountsPage.tsx:AccountsPage", "target": "function:src/components/Banner.tsx:ErrorBanner", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "function:src/pages/TransferPage.tsx:TransferPage", "target": "function:src/components/AccountSelect.tsx:AccountSelect", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "function:src/pages/TransferPage.tsx:TransferPage", "target": "function:src/components/Field.tsx:Field", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "function:src/pages/TransferPage.tsx:TransferPage", "target": "function:src/components/Spinner.tsx:Spinner", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "function:src/pages/TransferPage.tsx:TransferPage", "target": "function:src/components/Banner.tsx:ErrorBanner", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "function:src/pages/TransferPage.tsx:TransferPage", "target": "function:src/components/Banner.tsx:SuccessBanner", "type": "contains", "direction": "forward", "weight": 1.0 },
+    { "source": "function:src/pages/TransferPage.tsx:TransferPage", "target": "function:src/components/Money.tsx:Money", "type": "contains", "direction": "forward", "weight": 1.0 }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 5,
+  "filesSkipped": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 5,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 5,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/components/AccountSelect.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 25,
+      "nonEmptyLines": 22,
+      "exports": [
+        {
+          "name": "AccountSelect",
+          "line": 12,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/Money.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 14,
+      "nonEmptyLines": 12,
+      "functions": [
+        {
+          "name": "Money",
+          "startLine": 10,
+          "endLine": 14,
+          "params": [
+            "{ value, signed = false, className }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Money",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Money",
+          "callee": "['money', signed ? tone : '', className].filter(Boolean).join",
+          "lineNumber": 12
+        },
+        {
+          "caller": "Money",
+          "callee": "['money', signed ? tone : '', className].filter",
+          "lineNumber": 12
+        },
+        {
+          "caller": "Money",
+          "callee": "formatSignedMoney",
+          "lineNumber": 13
+        },
+        {
+          "caller": "Money",
+          "callee": "formatMoney",
+          "lineNumber": 13
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/format.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 24,
+      "nonEmptyLines": 20,
+      "functions": [
+        {
+          "name": "formatMoney",
+          "startLine": 9,
+          "endLine": 11,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "formatSignedMoney",
+          "startLine": 14,
+          "endLine": 17,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "formatDateTime",
+          "startLine": 19,
+          "endLine": 24,
+          "params": [
+            "iso"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "formatMoney",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "formatSignedMoney",
+          "line": 14,
+          "isDefault": false
+        },
+        {
+          "name": "formatDateTime",
+          "line": 19,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "formatMoney",
+          "callee": "moneyFormatter.format",
+          "lineNumber": 10
+        },
+        {
+          "caller": "formatSignedMoney",
+          "callee": "formatMoney",
+          "lineNumber": 16
+        },
+        {
+          "caller": "formatSignedMoney",
+          "callee": "Math.abs",
+          "lineNumber": 16
+        },
+        {
+          "caller": "formatDateTime",
+          "callee": "new Date(iso).toLocaleString",
+          "lineNumber": 20
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 3,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/pages/AccountsPage.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 71,
+      "nonEmptyLines": 66,
+      "functions": [
+        {
+          "name": "AccountsPage",
+          "startLine": 8,
+          "endLine": 71,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AccountsPage",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "AccountsPage",
+          "callee": "useAccounts",
+          "lineNumber": 9
+        },
+        {
+          "caller": "AccountsPage",
+          "callee": "refetch",
+          "lineNumber": 24
+        },
+        {
+          "caller": "AccountsPage",
+          "callee": "accounts.map",
+          "lineNumber": 47
+        },
+        {
+          "caller": "AccountsPage",
+          "callee": "formatDateTime",
+          "lineNumber": 57
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/pages/TransferPage.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 124,
+      "nonEmptyLines": 119,
+      "functions": [
+        {
+          "name": "TransferPage",
+          "startLine": 13,
+          "endLine": 124,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "TransferPage",
+          "line": 13,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "TransferPage",
+          "callee": "useSearchParams",
+          "lineNumber": 14
+        },
+        {
+          "caller": "TransferPage",
+          "callee": "useAccounts",
+          "lineNumber": 15
+        },
+        {
+          "caller": "TransferPage",
+          "callee": "useTransfer",
+          "lineNumber": 16
+        },
+        {
+          "caller": "TransferPage",
+          "callee": "useForm",
+          "lineNumber": 23
+        },
+        {
+          "caller": "TransferPage",
+          "callee": "zodResolver",
+          "lineNumber": 24
+        },
+        {
+          "caller": "TransferPage",
+          "callee": "params.get",
+          "lineNumber": 26
+        },
+        {
+          "caller": "TransferPage",
+          "callee": "params.get",
+          "lineNumber": 27
+        },
+        {
+          "caller": "TransferPage",
+          "callee": "handleSubmit",
+          "lineNumber": 33
+        },
+        {
+          "caller": "TransferPage",
+          "callee": "transfer.mutateAsync",
+          "lineNumber": 35
+        },
+        {
+          "caller": "TransferPage",
+          "callee": "reset",
+          "lineNumber": 36
+        },
+        {
+          "caller": "TransferPage",
+          "callee": "accounts.refetch",
+          "lineNumber": 50
+        },
+        {
+          "caller": "TransferPage",
+          "callee": "transfer.data.status.toLowerCase",
+          "lineNumber": 66
+        },
+        {
+          "caller": "TransferPage",
+          "callee": "register",
+          "lineNumber": 74
+        },
+        {
+          "caller": "TransferPage",
+          "callee": "register",
+          "lineNumber": 82
+        },
+        {
+          "caller": "TransferPage",
+          "callee": "register",
+          "lineNumber": 98
+        },
+        {
+          "caller": "TransferPage",
+          "callee": "register",
+          "lineNumber": 111
+        }
+      ],
+      "metrics": {
+        "importCount": 8,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "projectRoot": "C:/Dev/dius/bank-harness-fe",
+  "batchFiles": [
+    {"path": "docs/domain/business-rules.md", "language": "markdown", "sizeLines": 38, "fileCategory": "docs"},
+    {"path": "docs/domain/domain-glossary.md", "language": "markdown", "sizeLines": 18, "fileCategory": "docs"},
+    {"path": "docs/domain/domain-model.md", "language": "markdown", "sizeLines": 45, "fileCategory": "docs"}
+  ],
+  "batchImportData": {
+    "docs/domain/business-rules.md": [],
+    "docs/domain/domain-glossary.md": [],
+    "docs/domain/domain-model.md": []
+  }
+}

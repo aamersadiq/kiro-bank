@@ -1,0 +1,122 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/App.tsx",
+      "type": "file",
+      "name": "App.tsx",
+      "filePath": "src/App.tsx",
+      "summary": "Defines the application's client-side route table via React Router's createBrowserRouter, wiring the Layout shell and each page (accounts list, account detail, create account, deposit, withdraw, transfer) with a catch-all redirect to home.",
+      "tags": ["routing", "react-router", "configuration", "navigation"],
+      "complexity": "simple",
+      "languageNotes": "Uses React Router's data-router API (createBrowserRouter) with nested routes under a shared Layout element rather than JSX <Routes>."
+    },
+    {
+      "id": "file:src/components/Layout.tsx",
+      "type": "file",
+      "name": "Layout.tsx",
+      "filePath": "src/components/Layout.tsx",
+      "summary": "Shared page shell rendering the app header with brand mark and primary navigation (Accounts, Deposit, Withdraw, Transfer, + New account), an Outlet for the active route's page, and a footer.",
+      "tags": ["component", "layout", "navigation", "shared-ui"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/main.tsx",
+      "type": "file",
+      "name": "main.tsx",
+      "filePath": "src/main.tsx",
+      "summary": "Application entry point that mounts the React root, configures a TanStack Query QueryClient (retry: 1, no refetch-on-focus, 5s stale time), and wraps the router in QueryClientProvider and React.StrictMode.",
+      "tags": ["entry-point", "bootstrap", "providers", "react-query"],
+      "complexity": "simple",
+      "languageNotes": "Centralizes global query defaults (staleTime, retry, refetchOnWindowFocus) in one QueryClient instance shared app-wide."
+    },
+    {
+      "id": "function:src/components/Layout.tsx:Layout",
+      "type": "function",
+      "name": "Layout",
+      "filePath": "src/components/Layout.tsx",
+      "lineRange": [10, 48],
+      "summary": "Renders the persistent app chrome (header/nav/footer) and an Outlet so nested routes render their page content inside the shared shell.",
+      "tags": ["component", "layout", "navigation"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/App.tsx",
+      "target": "file:src/components/Layout.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.tsx",
+      "target": "file:src/pages/AccountDetailPage.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.tsx",
+      "target": "file:src/pages/AccountsPage.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.tsx",
+      "target": "file:src/pages/CreateAccountPage.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.tsx",
+      "target": "file:src/pages/DepositPage.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.tsx",
+      "target": "file:src/pages/TransferPage.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/App.tsx",
+      "target": "file:src/pages/WithdrawPage.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main.tsx",
+      "target": "file:src/App.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/main.tsx",
+      "target": "file:src/index.css",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/Layout.tsx",
+      "target": "function:src/components/Layout.tsx:Layout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/components/Layout.tsx",
+      "target": "function:src/components/Layout.tsx:Layout",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

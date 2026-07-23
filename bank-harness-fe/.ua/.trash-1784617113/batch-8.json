@@ -1,0 +1,154 @@
+{
+  "nodes": [
+    {
+      "id": "document:.claude/commands/prep-codebase.md",
+      "type": "document",
+      "name": "prep-codebase.md",
+      "filePath": ".claude/commands/prep-codebase.md",
+      "summary": "Claude Code custom slash command that chains the codebase-discovery and understand skills back-to-back, preparing an unfamiliar repo for onboarding and spec-driven work by producing onboarding docs under docs/ and an interactive knowledge graph in a single pass.",
+      "tags": ["documentation", "automation", "slash-command", "onboarding", "development"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/tech/current-architecture.md",
+      "type": "document",
+      "name": "current-architecture.md",
+      "filePath": "docs/tech/current-architecture.md",
+      "summary": "Onboarding doc describing the bank-harness-fe SPA's overall architecture: the pages/components/hooks/api/lib layering, React Query as the sole client-side cache, main.tsx/App.tsx as the single entry point and route table, and known constraints such as no auth, no automated tests, and hardcoded single-currency formatting.",
+      "tags": ["documentation", "architecture", "onboarding", "entry-point"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "document:docs/tech/integrations.md",
+      "type": "document",
+      "name": "integrations.md",
+      "filePath": "docs/tech/integrations.md",
+      "summary": "Onboarding doc detailing the front end's sole external dependency, the bank-harness REST API (JSON envelope, no auth), its key libraries (TanStack Query, React Hook Form + Zod, React Router), and the dev-time Vite proxy used to avoid CORS.",
+      "tags": ["documentation", "integrations", "api", "onboarding"],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/index.css",
+      "type": "file",
+      "name": "index.css",
+      "filePath": "src/index.css",
+      "summary": "Global stylesheet defining CSS custom-property design tokens (surfaces, borders, shadows, radii, and semantic transaction-type/status colors for deposit/withdrawal/transfer and completed/pending/failed states) with light and dark theme variants via prefers-color-scheme, plus the app's base and utility styles.",
+      "tags": ["styling", "css", "design-tokens", "theming"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/vite-env.d.ts",
+      "type": "file",
+      "name": "vite-env.d.ts",
+      "filePath": "src/vite-env.d.ts",
+      "summary": "Ambient TypeScript declarations referencing Vite's client types and augmenting import.meta.env so the app's VITE_API_URL environment variable is type-checked project-wide.",
+      "tags": ["type-definition", "vite", "typescript", "config"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:tsconfig.tsbuildinfo",
+      "type": "config",
+      "name": "tsconfig.tsbuildinfo",
+      "filePath": "tsconfig.tsbuildinfo",
+      "summary": "Auto-generated TypeScript incremental build cache produced by tsc; not authored source and carries no meaningful project structure of its own.",
+      "tags": ["generated", "build-cache", "typescript"],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:vite.config.ts",
+      "type": "config",
+      "name": "vite.config.ts",
+      "filePath": "vite.config.ts",
+      "summary": "Vite build configuration enabling the React plugin, running the dev server on port 5174, and proxying /api requests to the bank-harness backend (VITE_PROXY_TARGET, defaulting to http://localhost:3000) so the browser only ever talks to one origin in development.",
+      "tags": ["configuration", "build-system", "vite", "proxy", "dev-server"],
+      "complexity": "simple",
+      "languageNotes": "Uses Vite's server.proxy with changeOrigin, a standard pattern for routing same-origin dev requests to a separately-hosted backend and avoiding CORS."
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:docs/tech/current-architecture.md",
+      "target": "file:src/App.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/tech/current-architecture.md",
+      "target": "file:src/main.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/tech/current-architecture.md",
+      "target": "config:vite.config.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/tech/current-architecture.md",
+      "target": "file:src/api/client.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/tech/current-architecture.md",
+      "target": "file:src/lib/format.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/tech/current-architecture.md",
+      "target": "file:src/pages/AccountDetailPage.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/tech/current-architecture.md",
+      "target": "document:docs/domain/domain-model.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/tech/current-architecture.md",
+      "target": "document:docs/domain/business-rules.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/tech/integrations.md",
+      "target": "file:src/main.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/tech/integrations.md",
+      "target": "config:vite.config.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/tech/integrations.md",
+      "target": "file:src/api/client.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:vite.config.ts",
+      "target": "file:src/main.tsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

@@ -1,0 +1,1219 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "91fc49213488763173a1d432346b78bc20f19dbe",
+  "generatedAt": "2026-07-21T06:58:19.100Z",
+  "files": {
+    "src/App.tsx": {
+      "filePath": "src/App.tsx",
+      "contentHash": "85f17c2b51c47703f38adb957a56f241a1a9461989056e5ab6a525ef5b5d0e47",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "createBrowserRouter",
+            "Navigate"
+          ]
+        },
+        {
+          "source": "./components/Layout",
+          "specifiers": [
+            "Layout"
+          ]
+        },
+        {
+          "source": "./pages/AccountsPage",
+          "specifiers": [
+            "AccountsPage"
+          ]
+        },
+        {
+          "source": "./pages/AccountDetailPage",
+          "specifiers": [
+            "AccountDetailPage"
+          ]
+        },
+        {
+          "source": "./pages/CreateAccountPage",
+          "specifiers": [
+            "CreateAccountPage"
+          ]
+        },
+        {
+          "source": "./pages/DepositPage",
+          "specifiers": [
+            "DepositPage"
+          ]
+        },
+        {
+          "source": "./pages/WithdrawPage",
+          "specifiers": [
+            "WithdrawPage"
+          ]
+        },
+        {
+          "source": "./pages/TransferPage",
+          "specifiers": [
+            "TransferPage"
+          ]
+        }
+      ],
+      "exports": [
+        "router"
+      ],
+      "totalLines": 25,
+      "hasStructuralAnalysis": true
+    },
+    "src/api/accounts.ts": {
+      "filePath": "src/api/accounts.ts",
+      "contentHash": "6233ac1c0a9cc2c8189cbc7a8383b5e549eff4f3d908122aa33de10710d21626",
+      "functions": [
+        {
+          "name": "getAccounts",
+          "params": [],
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "getAccount",
+          "params": [
+            "id"
+          ],
+          "exported": true,
+          "lineCount": 1
+        },
+        {
+          "name": "createAccount",
+          "params": [
+            "name"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "getAccountTransactions",
+          "params": [
+            "accountId"
+          ],
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./client",
+          "specifiers": [
+            "api"
+          ]
+        },
+        {
+          "source": "./types",
+          "specifiers": [
+            "Account",
+            "Transaction"
+          ]
+        }
+      ],
+      "exports": [
+        "getAccounts",
+        "getAccount",
+        "createAccount",
+        "getAccountTransactions"
+      ],
+      "totalLines": 13,
+      "hasStructuralAnalysis": true
+    },
+    "src/api/client.ts": {
+      "filePath": "src/api/client.ts",
+      "contentHash": "ffdd4b56e26f87e8141c86487a0e7d97a583495bea56bca1c3a17a38e8f54cf7",
+      "functions": [
+        {
+          "name": "request",
+          "params": [
+            "path",
+            "options"
+          ],
+          "returnType": "Promise<T>",
+          "exported": false,
+          "lineCount": 25
+        }
+      ],
+      "classes": [
+        {
+          "name": "ApiError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [
+            "status"
+          ],
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "imports": [],
+      "exports": [
+        "ApiError",
+        "api"
+      ],
+      "totalLines": 58,
+      "hasStructuralAnalysis": true
+    },
+    "src/api/transactions.ts": {
+      "filePath": "src/api/transactions.ts",
+      "contentHash": "71f6e199cbb13a0eddff39bd7b4c7cb2fa31fb95fc1ef33f142c00d01e02c70b",
+      "functions": [
+        {
+          "name": "deposit",
+          "params": [
+            "input"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "withdraw",
+          "params": [
+            "input"
+          ],
+          "exported": true,
+          "lineCount": 2
+        },
+        {
+          "name": "transfer",
+          "params": [
+            "input"
+          ],
+          "exported": true,
+          "lineCount": 2
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./client",
+          "specifiers": [
+            "api"
+          ]
+        },
+        {
+          "source": "./types",
+          "specifiers": [
+            "Transaction"
+          ]
+        }
+      ],
+      "exports": [
+        "deposit",
+        "withdraw",
+        "transfer"
+      ],
+      "totalLines": 31,
+      "hasStructuralAnalysis": true
+    },
+    "src/api/types.ts": {
+      "filePath": "src/api/types.ts",
+      "contentHash": "d071454f469842abbf7044d2c535d3414a5bf1c5d0d6ada54801b7bf12505b8b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 25,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/AccountSelect.tsx": {
+      "filePath": "src/components/AccountSelect.tsx",
+      "contentHash": "ec811d63942a71726ba433e960bbacd26f585cd532afea0d0e494bda4e3c39e4",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "forwardRef"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "SelectHTMLAttributes"
+          ]
+        },
+        {
+          "source": "../api/types",
+          "specifiers": [
+            "Account"
+          ]
+        },
+        {
+          "source": "../lib/format",
+          "specifiers": [
+            "formatMoney"
+          ]
+        }
+      ],
+      "exports": [
+        "AccountSelect"
+      ],
+      "totalLines": 26,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/Badge.tsx": {
+      "filePath": "src/components/Badge.tsx",
+      "contentHash": "fd7d764e2661a88e40032fe0dfb32e7a62edfa31d23eeaabd7a56bd882a64e69",
+      "functions": [
+        {
+          "name": "TypeBadge",
+          "params": [
+            "{ type }"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "StatusBadge",
+          "params": [
+            "{ status }"
+          ],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "../api/types",
+          "specifiers": [
+            "TransactionStatus",
+            "TransactionType"
+          ]
+        }
+      ],
+      "exports": [
+        "TypeBadge",
+        "StatusBadge"
+      ],
+      "totalLines": 10,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/Banner.tsx": {
+      "filePath": "src/components/Banner.tsx",
+      "contentHash": "c88e04f4162f2d7c96cbea95f35023c07e8f1b7264cf7f41877049e581d15fa9",
+      "functions": [
+        {
+          "name": "ErrorBanner",
+          "params": [
+            "{ error, onRetry }"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "SuccessBanner",
+          "params": [
+            "{ children }"
+          ],
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "ReactNode"
+          ]
+        }
+      ],
+      "exports": [
+        "ErrorBanner",
+        "SuccessBanner"
+      ],
+      "totalLines": 24,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/Field.tsx": {
+      "filePath": "src/components/Field.tsx",
+      "contentHash": "9d036386de3432908f4d65bc28176588f9f0c71fe82869dc595ba54ec8870b16",
+      "functions": [
+        {
+          "name": "Field",
+          "params": [
+            "{ label, htmlFor, error, hint, children }"
+          ],
+          "exported": true,
+          "lineCount": 14
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "ReactNode"
+          ]
+        }
+      ],
+      "exports": [
+        "Field"
+      ],
+      "totalLines": 25,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/Layout.tsx": {
+      "filePath": "src/components/Layout.tsx",
+      "contentHash": "c05cfff55a5fc9104e279310c3697f9fce7303f818a5abe2da88999209ef9aa2",
+      "functions": [
+        {
+          "name": "Layout",
+          "params": [],
+          "exported": true,
+          "lineCount": 39
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "NavLink",
+            "Outlet"
+          ]
+        }
+      ],
+      "exports": [
+        "Layout"
+      ],
+      "totalLines": 49,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/Money.tsx": {
+      "filePath": "src/components/Money.tsx",
+      "contentHash": "2a35cf8b26cde09a0df33ad316465c4c0d9bbc885cfe29f24cdbc2fd161705c9",
+      "functions": [
+        {
+          "name": "Money",
+          "params": [
+            "{ value, signed = false, className }"
+          ],
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "../lib/format",
+          "specifiers": [
+            "formatMoney",
+            "formatSignedMoney"
+          ]
+        }
+      ],
+      "exports": [
+        "Money"
+      ],
+      "totalLines": 15,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/SingleAccountTxnForm.tsx": {
+      "filePath": "src/components/SingleAccountTxnForm.tsx",
+      "contentHash": "f9ce949d8531184a0a5efb5947ac06da9f73ef1ec297f374e4da5eb7d5d3f2c5",
+      "functions": [
+        {
+          "name": "SingleAccountTxnForm",
+          "params": [
+            "{\n  accounts,\n  defaultAccountId,\n  submitLabel,\n  pendingLabel,\n  isPending,\n  error,\n  onSubmit,\n}"
+          ],
+          "exported": true,
+          "lineCount": 67
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react-hook-form",
+          "specifiers": [
+            "useForm"
+          ]
+        },
+        {
+          "source": "@hookform/resolvers/zod",
+          "specifiers": [
+            "zodResolver"
+          ]
+        },
+        {
+          "source": "../api/types",
+          "specifiers": [
+            "Account"
+          ]
+        },
+        {
+          "source": "../lib/validation",
+          "specifiers": [
+            "depositSchema",
+            "DepositFormValues"
+          ]
+        },
+        {
+          "source": "./Field",
+          "specifiers": [
+            "Field"
+          ]
+        },
+        {
+          "source": "./AccountSelect",
+          "specifiers": [
+            "AccountSelect"
+          ]
+        },
+        {
+          "source": "./Banner",
+          "specifiers": [
+            "ErrorBanner"
+          ]
+        }
+      ],
+      "exports": [
+        "SingleAccountTxnForm"
+      ],
+      "totalLines": 87,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/Spinner.tsx": {
+      "filePath": "src/components/Spinner.tsx",
+      "contentHash": "782b8895fd4acb6bf36c46edba5f1cef35f6c130e3c0e1568396073ae1d972bc",
+      "functions": [
+        {
+          "name": "Spinner",
+          "params": [
+            "{ label = 'Loading…' }"
+          ],
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "Spinner"
+      ],
+      "totalLines": 9,
+      "hasStructuralAnalysis": true
+    },
+    "src/hooks/useAccounts.ts": {
+      "filePath": "src/hooks/useAccounts.ts",
+      "contentHash": "3c4c5644ef8b9558f14a585f9514ea2db43438472cf8284467d0362fe67fd086",
+      "functions": [
+        {
+          "name": "useAccounts",
+          "params": [],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "useAccount",
+          "params": [
+            "id"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "useAccountTransactions",
+          "params": [
+            "id"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "useCreateAccount",
+          "params": [],
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-query",
+          "specifiers": [
+            "useMutation",
+            "useQuery",
+            "useQueryClient"
+          ]
+        },
+        {
+          "source": "../api/accounts",
+          "specifiers": [
+            "createAccount",
+            "getAccount",
+            "getAccounts",
+            "getAccountTransactions"
+          ]
+        }
+      ],
+      "exports": [
+        "accountKeys",
+        "useAccounts",
+        "useAccount",
+        "useAccountTransactions",
+        "useCreateAccount"
+      ],
+      "totalLines": 44,
+      "hasStructuralAnalysis": true
+    },
+    "src/hooks/useTransactions.ts": {
+      "filePath": "src/hooks/useTransactions.ts",
+      "contentHash": "1c4ca6481f576973e19b84a19471e0754fb799b616e2bafa0501c413fcf9f1f5",
+      "functions": [
+        {
+          "name": "useInvalidateAccounts",
+          "params": [],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "useDeposit",
+          "params": [],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "useWithdraw",
+          "params": [],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "useTransfer",
+          "params": [],
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-query",
+          "specifiers": [
+            "useMutation",
+            "useQueryClient"
+          ]
+        },
+        {
+          "source": "../api/transactions",
+          "specifiers": [
+            "deposit",
+            "transfer",
+            "withdraw",
+            "DepositInput",
+            "TransferInput",
+            "WithdrawInput"
+          ]
+        },
+        {
+          "source": "./useAccounts",
+          "specifiers": [
+            "accountKeys"
+          ]
+        }
+      ],
+      "exports": [
+        "useDeposit",
+        "useWithdraw",
+        "useTransfer"
+      ],
+      "totalLines": 42,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/format.ts": {
+      "filePath": "src/lib/format.ts",
+      "contentHash": "02c5d45ad1661bb4cc163fe955bc02b0cc5e876a7c571f6fcbc8579bbe405678",
+      "functions": [
+        {
+          "name": "formatMoney",
+          "params": [
+            "value"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "formatSignedMoney",
+          "params": [
+            "value"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "formatDateTime",
+          "params": [
+            "iso"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "formatMoney",
+        "formatSignedMoney",
+        "formatDateTime"
+      ],
+      "totalLines": 25,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/validation.ts": {
+      "filePath": "src/lib/validation.ts",
+      "contentHash": "5850ad6d514262a77d6946af05f6352f028498d0f4627ec418ac8da57c57e613",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "zod",
+          "specifiers": [
+            "z"
+          ]
+        }
+      ],
+      "exports": [
+        "accountSchema",
+        "depositSchema",
+        "withdrawSchema",
+        "transferSchema"
+      ],
+      "totalLines": 64,
+      "hasStructuralAnalysis": true
+    },
+    "src/main.tsx": {
+      "filePath": "src/main.tsx",
+      "contentHash": "61b896dff6c6bbc7065ff75fea0527e991bbe22ed37340411ed0be0d2f082371",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "React"
+          ]
+        },
+        {
+          "source": "react-dom/client",
+          "specifiers": [
+            "ReactDOM"
+          ]
+        },
+        {
+          "source": "@tanstack/react-query",
+          "specifiers": [
+            "QueryClient",
+            "QueryClientProvider"
+          ]
+        },
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "RouterProvider"
+          ]
+        },
+        {
+          "source": "./App",
+          "specifiers": [
+            "router"
+          ]
+        },
+        {
+          "source": "./index.css",
+          "specifiers": []
+        }
+      ],
+      "exports": [],
+      "totalLines": 25,
+      "hasStructuralAnalysis": true
+    },
+    "src/pages/AccountDetailPage.tsx": {
+      "filePath": "src/pages/AccountDetailPage.tsx",
+      "contentHash": "2898a7004ced0da7c54636f6c0c9097ded4918efee94d2ac44d6eae19892970a",
+      "functions": [
+        {
+          "name": "signedAmount",
+          "params": [
+            "txn",
+            "accountId"
+          ],
+          "returnType": "number",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "AccountDetailPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 91
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link",
+            "useParams"
+          ]
+        },
+        {
+          "source": "../hooks/useAccounts",
+          "specifiers": [
+            "useAccount",
+            "useAccountTransactions"
+          ]
+        },
+        {
+          "source": "../components/Money",
+          "specifiers": [
+            "Money"
+          ]
+        },
+        {
+          "source": "../components/Spinner",
+          "specifiers": [
+            "Spinner"
+          ]
+        },
+        {
+          "source": "../components/Banner",
+          "specifiers": [
+            "ErrorBanner"
+          ]
+        },
+        {
+          "source": "../components/Badge",
+          "specifiers": [
+            "StatusBadge",
+            "TypeBadge"
+          ]
+        },
+        {
+          "source": "../lib/format",
+          "specifiers": [
+            "formatDateTime"
+          ]
+        },
+        {
+          "source": "../api/types",
+          "specifiers": [
+            "Transaction"
+          ]
+        }
+      ],
+      "exports": [
+        "AccountDetailPage"
+      ],
+      "totalLines": 108,
+      "hasStructuralAnalysis": true
+    },
+    "src/pages/AccountsPage.tsx": {
+      "filePath": "src/pages/AccountsPage.tsx",
+      "contentHash": "7d10a3f8a492b8396d8591a18096fe9f9abd2c56c6e879c659aa48492c54c384",
+      "functions": [
+        {
+          "name": "AccountsPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 64
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "../hooks/useAccounts",
+          "specifiers": [
+            "useAccounts"
+          ]
+        },
+        {
+          "source": "../components/Money",
+          "specifiers": [
+            "Money"
+          ]
+        },
+        {
+          "source": "../components/Spinner",
+          "specifiers": [
+            "Spinner"
+          ]
+        },
+        {
+          "source": "../components/Banner",
+          "specifiers": [
+            "ErrorBanner"
+          ]
+        },
+        {
+          "source": "../lib/format",
+          "specifiers": [
+            "formatDateTime"
+          ]
+        }
+      ],
+      "exports": [
+        "AccountsPage"
+      ],
+      "totalLines": 72,
+      "hasStructuralAnalysis": true
+    },
+    "src/pages/CreateAccountPage.tsx": {
+      "filePath": "src/pages/CreateAccountPage.tsx",
+      "contentHash": "83c3dcdd9375c5b9a28274d413f5283a42a8f23d6d0871b7f05d57db01d2cd75",
+      "functions": [
+        {
+          "name": "CreateAccountPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 58
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link",
+            "useNavigate"
+          ]
+        },
+        {
+          "source": "react-hook-form",
+          "specifiers": [
+            "useForm"
+          ]
+        },
+        {
+          "source": "@hookform/resolvers/zod",
+          "specifiers": [
+            "zodResolver"
+          ]
+        },
+        {
+          "source": "../lib/validation",
+          "specifiers": [
+            "accountSchema",
+            "AccountFormValues"
+          ]
+        },
+        {
+          "source": "../hooks/useAccounts",
+          "specifiers": [
+            "useCreateAccount"
+          ]
+        },
+        {
+          "source": "../components/Field",
+          "specifiers": [
+            "Field"
+          ]
+        },
+        {
+          "source": "../components/Banner",
+          "specifiers": [
+            "ErrorBanner"
+          ]
+        }
+      ],
+      "exports": [
+        "CreateAccountPage"
+      ],
+      "totalLines": 67,
+      "hasStructuralAnalysis": true
+    },
+    "src/pages/DepositPage.tsx": {
+      "filePath": "src/pages/DepositPage.tsx",
+      "contentHash": "52c2a34bddaa721abc0bb0478baa0d513bbd40ba759ed71910b754e88e2b6913",
+      "functions": [
+        {
+          "name": "DepositPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 50
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link",
+            "useSearchParams"
+          ]
+        },
+        {
+          "source": "../hooks/useAccounts",
+          "specifiers": [
+            "useAccounts"
+          ]
+        },
+        {
+          "source": "../hooks/useTransactions",
+          "specifiers": [
+            "useDeposit"
+          ]
+        },
+        {
+          "source": "../components/SingleAccountTxnForm",
+          "specifiers": [
+            "SingleAccountTxnForm"
+          ]
+        },
+        {
+          "source": "../components/Spinner",
+          "specifiers": [
+            "Spinner"
+          ]
+        },
+        {
+          "source": "../components/Banner",
+          "specifiers": [
+            "ErrorBanner",
+            "SuccessBanner"
+          ]
+        },
+        {
+          "source": "../components/Money",
+          "specifiers": [
+            "Money"
+          ]
+        },
+        {
+          "source": "../lib/validation",
+          "specifiers": [
+            "DepositFormValues"
+          ]
+        }
+      ],
+      "exports": [
+        "DepositPage"
+      ],
+      "totalLines": 60,
+      "hasStructuralAnalysis": true
+    },
+    "src/pages/TransferPage.tsx": {
+      "filePath": "src/pages/TransferPage.tsx",
+      "contentHash": "ebdfc2af6126056973a3b8b222e4c1b92fa0eadb8bba0b6b8c76a6ee21638831",
+      "functions": [
+        {
+          "name": "TransferPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 112
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link",
+            "useSearchParams"
+          ]
+        },
+        {
+          "source": "react-hook-form",
+          "specifiers": [
+            "useForm"
+          ]
+        },
+        {
+          "source": "@hookform/resolvers/zod",
+          "specifiers": [
+            "zodResolver"
+          ]
+        },
+        {
+          "source": "../hooks/useAccounts",
+          "specifiers": [
+            "useAccounts"
+          ]
+        },
+        {
+          "source": "../hooks/useTransactions",
+          "specifiers": [
+            "useTransfer"
+          ]
+        },
+        {
+          "source": "../lib/validation",
+          "specifiers": [
+            "transferSchema",
+            "TransferFormValues"
+          ]
+        },
+        {
+          "source": "../components/Field",
+          "specifiers": [
+            "Field"
+          ]
+        },
+        {
+          "source": "../components/AccountSelect",
+          "specifiers": [
+            "AccountSelect"
+          ]
+        },
+        {
+          "source": "../components/Spinner",
+          "specifiers": [
+            "Spinner"
+          ]
+        },
+        {
+          "source": "../components/Banner",
+          "specifiers": [
+            "ErrorBanner",
+            "SuccessBanner"
+          ]
+        },
+        {
+          "source": "../components/Money",
+          "specifiers": [
+            "Money"
+          ]
+        }
+      ],
+      "exports": [
+        "TransferPage"
+      ],
+      "totalLines": 125,
+      "hasStructuralAnalysis": true
+    },
+    "src/pages/WithdrawPage.tsx": {
+      "filePath": "src/pages/WithdrawPage.tsx",
+      "contentHash": "1e7fdce7c4c778a889dd2d1ce5f84034b02beb6a691469b08b71e01cf24159ae",
+      "functions": [
+        {
+          "name": "WithdrawPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 52
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react-router-dom",
+          "specifiers": [
+            "Link",
+            "useSearchParams"
+          ]
+        },
+        {
+          "source": "../hooks/useAccounts",
+          "specifiers": [
+            "useAccounts"
+          ]
+        },
+        {
+          "source": "../hooks/useTransactions",
+          "specifiers": [
+            "useWithdraw"
+          ]
+        },
+        {
+          "source": "../components/SingleAccountTxnForm",
+          "specifiers": [
+            "SingleAccountTxnForm"
+          ]
+        },
+        {
+          "source": "../components/Spinner",
+          "specifiers": [
+            "Spinner"
+          ]
+        },
+        {
+          "source": "../components/Banner",
+          "specifiers": [
+            "ErrorBanner",
+            "SuccessBanner"
+          ]
+        },
+        {
+          "source": "../components/Money",
+          "specifiers": [
+            "Money"
+          ]
+        },
+        {
+          "source": "../lib/validation",
+          "specifiers": [
+            "DepositFormValues"
+          ]
+        }
+      ],
+      "exports": [
+        "WithdrawPage"
+      ],
+      "totalLines": 62,
+      "hasStructuralAnalysis": true
+    },
+    "src/vite-env.d.ts": {
+      "filePath": "src/vite-env.d.ts",
+      "contentHash": "e0d4ed2617fce78e328dce5b4ecaa05bf664570fb762c2b6e92ba9f74b1ba860",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 10,
+      "hasStructuralAnalysis": true
+    },
+    "tsconfig.tsbuildinfo": {
+      "filePath": "tsconfig.tsbuildinfo",
+      "contentHash": "9e2e08c2d97ba221e36b69678a8bdbcdf165d2ad7eb28b4a7d0bea3dbbcf21cb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "vite.config.ts": {
+      "filePath": "vite.config.ts",
+      "contentHash": "7119c4eddd4f19980531a88504c25818724e651812d4e19b63418494a7a3ebf4",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vite",
+          "specifiers": [
+            "defineConfig"
+          ]
+        },
+        {
+          "source": "@vitejs/plugin-react",
+          "specifiers": [
+            "react"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 22,
+      "hasStructuralAnalysis": true
+    }
+  }
+}

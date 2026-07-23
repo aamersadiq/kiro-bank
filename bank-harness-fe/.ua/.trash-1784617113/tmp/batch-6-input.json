@@ -1,0 +1,29 @@
+{
+  "batchIndex": 6,
+  "files": [
+    {
+      "path": "docs/business/business-requirements.md",
+      "language": "markdown",
+      "sizeLines": 42,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/business/user-personas.md",
+      "language": "markdown",
+      "sizeLines": 26,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/business/workflows.md",
+      "language": "markdown",
+      "sizeLines": 102,
+      "fileCategory": "docs"
+    }
+  ],
+  "batchImportData": {
+    "docs/business/business-requirements.md": [],
+    "docs/business/user-personas.md": [],
+    "docs/business/workflows.md": []
+  },
+  "neighborMap": {}
+}

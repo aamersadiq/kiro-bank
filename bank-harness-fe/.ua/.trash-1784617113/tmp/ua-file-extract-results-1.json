@@ -1,0 +1,643 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 8,
+  "filesSkipped": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 8,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 8,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/api/accounts.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 12,
+      "nonEmptyLines": 8,
+      "functions": [
+        {
+          "name": "getAccounts",
+          "startLine": 4,
+          "endLine": 4,
+          "params": []
+        },
+        {
+          "name": "getAccount",
+          "startLine": 6,
+          "endLine": 6,
+          "params": [
+            "id"
+          ]
+        },
+        {
+          "name": "createAccount",
+          "startLine": 8,
+          "endLine": 9,
+          "params": [
+            "name"
+          ]
+        },
+        {
+          "name": "getAccountTransactions",
+          "startLine": 11,
+          "endLine": 12,
+          "params": [
+            "accountId"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "getAccounts",
+          "line": 4,
+          "isDefault": false
+        },
+        {
+          "name": "getAccount",
+          "line": 6,
+          "isDefault": false
+        },
+        {
+          "name": "createAccount",
+          "line": 8,
+          "isDefault": false
+        },
+        {
+          "name": "getAccountTransactions",
+          "line": 11,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getAccounts",
+          "callee": "api.get",
+          "lineNumber": 4
+        },
+        {
+          "caller": "getAccount",
+          "callee": "api.get",
+          "lineNumber": 6
+        },
+        {
+          "caller": "createAccount",
+          "callee": "api.post",
+          "lineNumber": 9
+        },
+        {
+          "caller": "getAccountTransactions",
+          "callee": "api.get",
+          "lineNumber": 12
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 4,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/api/client.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 57,
+      "nonEmptyLines": 49,
+      "functions": [
+        {
+          "name": "request",
+          "startLine": 27,
+          "endLine": 51,
+          "params": [
+            "path",
+            "options"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "ApiError",
+          "startLine": 11,
+          "endLine": 18,
+          "methods": [
+            "constructor"
+          ],
+          "properties": [
+            "status"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "ApiError",
+          "line": 11,
+          "isDefault": false
+        },
+        {
+          "name": "api",
+          "line": 53,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 14
+        },
+        {
+          "caller": "request",
+          "callee": "fetch",
+          "lineNumber": 30
+        },
+        {
+          "caller": "request",
+          "callee": "res.json",
+          "lineNumber": 40
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 1,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/api/transactions.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 30,
+      "nonEmptyLines": 24,
+      "functions": [
+        {
+          "name": "deposit",
+          "startLine": 23,
+          "endLine": 24,
+          "params": [
+            "input"
+          ]
+        },
+        {
+          "name": "withdraw",
+          "startLine": 26,
+          "endLine": 27,
+          "params": [
+            "input"
+          ]
+        },
+        {
+          "name": "transfer",
+          "startLine": 29,
+          "endLine": 30,
+          "params": [
+            "input"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "deposit",
+          "line": 23,
+          "isDefault": false
+        },
+        {
+          "name": "withdraw",
+          "line": 26,
+          "isDefault": false
+        },
+        {
+          "name": "transfer",
+          "line": 29,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "deposit",
+          "callee": "api.post",
+          "lineNumber": 24
+        },
+        {
+          "caller": "withdraw",
+          "callee": "api.post",
+          "lineNumber": 27
+        },
+        {
+          "caller": "transfer",
+          "callee": "api.post",
+          "lineNumber": 30
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 3,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/api/types.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 24,
+      "nonEmptyLines": 21,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/Badge.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 9,
+      "nonEmptyLines": 7,
+      "functions": [
+        {
+          "name": "TypeBadge",
+          "startLine": 3,
+          "endLine": 5,
+          "params": [
+            "{ type }"
+          ]
+        },
+        {
+          "name": "StatusBadge",
+          "startLine": 7,
+          "endLine": 9,
+          "params": [
+            "{ status }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "TypeBadge",
+          "line": 3,
+          "isDefault": false
+        },
+        {
+          "name": "StatusBadge",
+          "line": 7,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "TypeBadge",
+          "callee": "type.toLowerCase",
+          "lineNumber": 4
+        },
+        {
+          "caller": "StatusBadge",
+          "callee": "status.toLowerCase",
+          "lineNumber": 8
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/hooks/useAccounts.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 43,
+      "nonEmptyLines": 38,
+      "functions": [
+        {
+          "name": "useAccounts",
+          "startLine": 15,
+          "endLine": 17,
+          "params": []
+        },
+        {
+          "name": "useAccount",
+          "startLine": 19,
+          "endLine": 25,
+          "params": [
+            "id"
+          ]
+        },
+        {
+          "name": "useAccountTransactions",
+          "startLine": 27,
+          "endLine": 33,
+          "params": [
+            "id"
+          ]
+        },
+        {
+          "name": "useCreateAccount",
+          "startLine": 35,
+          "endLine": 43,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "accountKeys",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "useAccounts",
+          "line": 15,
+          "isDefault": false
+        },
+        {
+          "name": "useAccount",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "useAccountTransactions",
+          "line": 27,
+          "isDefault": false
+        },
+        {
+          "name": "useCreateAccount",
+          "line": 35,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "useAccounts",
+          "callee": "useQuery",
+          "lineNumber": 16
+        },
+        {
+          "caller": "useAccount",
+          "callee": "useQuery",
+          "lineNumber": 20
+        },
+        {
+          "caller": "useAccount",
+          "callee": "accountKeys.detail",
+          "lineNumber": 21
+        },
+        {
+          "caller": "useAccount",
+          "callee": "getAccount",
+          "lineNumber": 22
+        },
+        {
+          "caller": "useAccount",
+          "callee": "Boolean",
+          "lineNumber": 23
+        },
+        {
+          "caller": "useAccountTransactions",
+          "callee": "useQuery",
+          "lineNumber": 28
+        },
+        {
+          "caller": "useAccountTransactions",
+          "callee": "accountKeys.transactions",
+          "lineNumber": 29
+        },
+        {
+          "caller": "useAccountTransactions",
+          "callee": "getAccountTransactions",
+          "lineNumber": 30
+        },
+        {
+          "caller": "useAccountTransactions",
+          "callee": "Boolean",
+          "lineNumber": 31
+        },
+        {
+          "caller": "useCreateAccount",
+          "callee": "useQueryClient",
+          "lineNumber": 36
+        },
+        {
+          "caller": "useCreateAccount",
+          "callee": "useMutation",
+          "lineNumber": 37
+        },
+        {
+          "caller": "useCreateAccount",
+          "callee": "createAccount",
+          "lineNumber": 38
+        },
+        {
+          "caller": "useCreateAccount",
+          "callee": "queryClient.invalidateQueries",
+          "lineNumber": 40
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 5,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/hooks/useTransactions.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 41,
+      "nonEmptyLines": 37,
+      "functions": [
+        {
+          "name": "useInvalidateAccounts",
+          "startLine": 14,
+          "endLine": 17,
+          "params": []
+        },
+        {
+          "name": "useDeposit",
+          "startLine": 19,
+          "endLine": 25,
+          "params": []
+        },
+        {
+          "name": "useWithdraw",
+          "startLine": 27,
+          "endLine": 33,
+          "params": []
+        },
+        {
+          "name": "useTransfer",
+          "startLine": 35,
+          "endLine": 41,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "useDeposit",
+          "line": 19,
+          "isDefault": false
+        },
+        {
+          "name": "useWithdraw",
+          "line": 27,
+          "isDefault": false
+        },
+        {
+          "name": "useTransfer",
+          "line": 35,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "useInvalidateAccounts",
+          "callee": "useQueryClient",
+          "lineNumber": 15
+        },
+        {
+          "caller": "useInvalidateAccounts",
+          "callee": "queryClient.invalidateQueries",
+          "lineNumber": 16
+        },
+        {
+          "caller": "useDeposit",
+          "callee": "useInvalidateAccounts",
+          "lineNumber": 20
+        },
+        {
+          "caller": "useDeposit",
+          "callee": "useMutation",
+          "lineNumber": 21
+        },
+        {
+          "caller": "useDeposit",
+          "callee": "deposit",
+          "lineNumber": 22
+        },
+        {
+          "caller": "useWithdraw",
+          "callee": "useInvalidateAccounts",
+          "lineNumber": 28
+        },
+        {
+          "caller": "useWithdraw",
+          "callee": "useMutation",
+          "lineNumber": 29
+        },
+        {
+          "caller": "useWithdraw",
+          "callee": "withdraw",
+          "lineNumber": 30
+        },
+        {
+          "caller": "useTransfer",
+          "callee": "useInvalidateAccounts",
+          "lineNumber": 36
+        },
+        {
+          "caller": "useTransfer",
+          "callee": "useMutation",
+          "lineNumber": 37
+        },
+        {
+          "caller": "useTransfer",
+          "callee": "transfer",
+          "lineNumber": 38
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 3,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/pages/AccountDetailPage.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 107,
+      "nonEmptyLines": 99,
+      "functions": [
+        {
+          "name": "signedAmount",
+          "startLine": 11,
+          "endLine": 15,
+          "params": [
+            "txn",
+            "accountId"
+          ]
+        },
+        {
+          "name": "AccountDetailPage",
+          "startLine": 17,
+          "endLine": 107,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AccountDetailPage",
+          "line": 17,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "AccountDetailPage",
+          "callee": "useParams",
+          "lineNumber": 18
+        },
+        {
+          "caller": "AccountDetailPage",
+          "callee": "useAccount",
+          "lineNumber": 19
+        },
+        {
+          "caller": "AccountDetailPage",
+          "callee": "useAccountTransactions",
+          "lineNumber": 20
+        },
+        {
+          "caller": "AccountDetailPage",
+          "callee": "account.refetch",
+          "lineNumber": 34
+        },
+        {
+          "caller": "AccountDetailPage",
+          "callee": "txns.refetch",
+          "lineNumber": 65
+        },
+        {
+          "caller": "AccountDetailPage",
+          "callee": "txns.data.map",
+          "lineNumber": 84
+        },
+        {
+          "caller": "AccountDetailPage",
+          "callee": "signedAmount",
+          "lineNumber": 94
+        },
+        {
+          "caller": "AccountDetailPage",
+          "callee": "formatDateTime",
+          "lineNumber": 96
+        }
+      ],
+      "metrics": {
+        "importCount": 7,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    }
+  ]
+}

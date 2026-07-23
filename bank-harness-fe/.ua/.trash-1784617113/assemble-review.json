@@ -1,0 +1,15 @@
+{
+  "fixedSectionOk": true,
+  "nodesRecovered": 0,
+  "edgesRestored": 2,
+  "crossBatchEdgesAdded": 0,
+  "typesRemapped": 0,
+  "complexityRemapped": 0,
+  "notes": [
+    "Merge script report showed 0 nodes dropped (79 in, 79 out) and only 2 edges dropped (237 in, 235 out); no unknown types, unknown complexity values, or missing-id nodes were reported, so Step 2's node-recovery and type/complexity-remap work had nothing to act on.",
+    "Confirmed the two dropped 'configures' edges were caused by an ID-prefix mismatch between independently-run subagents: batch-5's file-analyzer (processing .env.example and package.json) referenced the config file as 'file:vite.config.ts', while batch-8's file-analyzer (which actually produced the vite.config.ts node) used 'config:vite.config.ts'. Verified against the raw batch files (batch-5.json, batch-8.json) that both original edges used type 'configures' and weight 0.6. Retargeted both edges to 'config:vite.config.ts' and restored them to assembled-graph.json rather than leaving them dropped, since vite.config.ts genuinely is configured by both files (VITE_PROXY_TARGET in .env.example, build scripts in package.json).",
+    "Cross-checked all 63 import-map entries (scan-result.json importMap, 44 files scanned) against the graph's 'imports' edges programmatically: all 63 already have corresponding edges in assembled-graph.json. No cross-batch import edges were missing, consistent with the merge script's own 'Recovered 0 imports edges' note (0 needed, not 0 found-but-missed).",
+    "Post-fix validation: 79 nodes / 237 edges, zero duplicate node IDs, zero dangling edge references, zero duplicate (source,target,type) edge tuples, all node 'type' values in {file,function,class,config,document}, all 'complexity' values in {simple,moderate,complex}.",
+    "No systemic upstream ID-normalization issue: the merge report's node count was unchanged (79 -> 79), so no significant fraction of nodes required ID correction beyond what the script already fixed silently."
+  ]
+}

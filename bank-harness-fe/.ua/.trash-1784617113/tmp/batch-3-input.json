@@ -1,0 +1,206 @@
+{
+  "batchIndex": 3,
+  "files": [
+    {
+      "path": "src/components/AccountSelect.tsx",
+      "language": "typescript",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/Money.tsx",
+      "language": "typescript",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/format.ts",
+      "language": "typescript",
+      "sizeLines": 24,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/pages/AccountsPage.tsx",
+      "language": "typescript",
+      "sizeLines": 71,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/pages/TransferPage.tsx",
+      "language": "typescript",
+      "sizeLines": 124,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "src/components/AccountSelect.tsx": [
+      "src/api/types.ts",
+      "src/lib/format.ts"
+    ],
+    "src/components/Money.tsx": [
+      "src/lib/format.ts"
+    ],
+    "src/lib/format.ts": [],
+    "src/pages/AccountsPage.tsx": [
+      "src/components/Banner.tsx",
+      "src/components/Money.tsx",
+      "src/components/Spinner.tsx",
+      "src/hooks/useAccounts.ts",
+      "src/lib/format.ts"
+    ],
+    "src/pages/TransferPage.tsx": [
+      "src/components/AccountSelect.tsx",
+      "src/components/Banner.tsx",
+      "src/components/Field.tsx",
+      "src/components/Money.tsx",
+      "src/components/Spinner.tsx",
+      "src/hooks/useAccounts.ts",
+      "src/hooks/useTransactions.ts",
+      "src/lib/validation.ts"
+    ]
+  },
+  "neighborMap": {
+    "src/components/AccountSelect.tsx": [
+      {
+        "path": "src/api/types.ts",
+        "batchIndex": 1,
+        "symbols": []
+      },
+      {
+        "path": "src/components/SingleAccountTxnForm.tsx",
+        "batchIndex": 2,
+        "symbols": [
+          "SingleAccountTxnForm"
+        ]
+      }
+    ],
+    "src/components/Money.tsx": [
+      {
+        "path": "src/pages/AccountDetailPage.tsx",
+        "batchIndex": 1,
+        "symbols": [
+          "AccountDetailPage"
+        ]
+      },
+      {
+        "path": "src/pages/DepositPage.tsx",
+        "batchIndex": 2,
+        "symbols": [
+          "DepositPage"
+        ]
+      },
+      {
+        "path": "src/pages/WithdrawPage.tsx",
+        "batchIndex": 2,
+        "symbols": [
+          "WithdrawPage"
+        ]
+      }
+    ],
+    "src/lib/format.ts": [
+      {
+        "path": "src/pages/AccountDetailPage.tsx",
+        "batchIndex": 1,
+        "symbols": [
+          "AccountDetailPage"
+        ]
+      }
+    ],
+    "src/pages/AccountsPage.tsx": [
+      {
+        "path": "src/components/Banner.tsx",
+        "batchIndex": 2,
+        "symbols": [
+          "ErrorBanner",
+          "SuccessBanner"
+        ]
+      },
+      {
+        "path": "src/components/Spinner.tsx",
+        "batchIndex": 2,
+        "symbols": [
+          "Spinner"
+        ]
+      },
+      {
+        "path": "src/hooks/useAccounts.ts",
+        "batchIndex": 1,
+        "symbols": [
+          "accountKeys",
+          "useAccounts",
+          "useAccount",
+          "useAccountTransactions",
+          "useCreateAccount"
+        ]
+      },
+      {
+        "path": "src/App.tsx",
+        "batchIndex": 4,
+        "symbols": [
+          "router"
+        ]
+      }
+    ],
+    "src/pages/TransferPage.tsx": [
+      {
+        "path": "src/components/Banner.tsx",
+        "batchIndex": 2,
+        "symbols": [
+          "ErrorBanner",
+          "SuccessBanner"
+        ]
+      },
+      {
+        "path": "src/components/Field.tsx",
+        "batchIndex": 2,
+        "symbols": [
+          "Field"
+        ]
+      },
+      {
+        "path": "src/components/Spinner.tsx",
+        "batchIndex": 2,
+        "symbols": [
+          "Spinner"
+        ]
+      },
+      {
+        "path": "src/hooks/useAccounts.ts",
+        "batchIndex": 1,
+        "symbols": [
+          "accountKeys",
+          "useAccounts",
+          "useAccount",
+          "useAccountTransactions",
+          "useCreateAccount"
+        ]
+      },
+      {
+        "path": "src/hooks/useTransactions.ts",
+        "batchIndex": 1,
+        "symbols": [
+          "useDeposit",
+          "useWithdraw",
+          "useTransfer"
+        ]
+      },
+      {
+        "path": "src/lib/validation.ts",
+        "batchIndex": 2,
+        "symbols": [
+          "accountSchema",
+          "depositSchema",
+          "withdrawSchema",
+          "transferSchema"
+        ]
+      },
+      {
+        "path": "src/App.tsx",
+        "batchIndex": 4,
+        "symbols": [
+          "router"
+        ]
+      }
+    ]
+  }
+}

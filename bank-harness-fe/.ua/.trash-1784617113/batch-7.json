@@ -1,0 +1,90 @@
+{
+  "nodes": [
+    {
+      "id": "document:docs/domain/business-rules.md",
+      "type": "document",
+      "name": "business-rules.md",
+      "filePath": "docs/domain/business-rules.md",
+      "summary": "Onboarding doc enumerating the business rules enforced (or expected) around accounts, money movement, and transaction lifecycle in the bank-harness front end, including the zero-balance opening rule, no-overdraft constraint, and the client-side distinct-accounts check for transfers.",
+      "tags": ["documentation", "business-rules", "domain-knowledge", "onboarding"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/domain/domain-glossary.md",
+      "type": "document",
+      "name": "domain-glossary.md",
+      "filePath": "docs/domain/domain-glossary.md",
+      "summary": "Glossary table defining core business terms used in the bank-harness front end (Account, Transaction, Deposit, Withdrawal, Transfer, Signed amount, Money, No-overdraft) and mapping each to its code-level name.",
+      "tags": ["documentation", "glossary", "domain-knowledge", "onboarding"],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:docs/domain/domain-model.md",
+      "type": "document",
+      "name": "domain-model.md",
+      "filePath": "docs/domain/domain-model.md",
+      "summary": "Describes the core domain entities (Account, Transaction) and their relationships via a mermaid ER diagram and a transaction status lifecycle diagram, clarifying that Money has no separate Currency entity and that PENDING status is effectively unused.",
+      "tags": ["documentation", "domain-model", "domain-knowledge", "onboarding"],
+      "complexity": "simple",
+      "languageNotes": "Uses mermaid erDiagram and stateDiagram-v2 blocks to visualize entity relationships and transaction status transitions."
+    }
+  ],
+  "edges": [
+    {
+      "source": "document:docs/domain/business-rules.md",
+      "target": "file:src/lib/validation.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/domain/domain-glossary.md",
+      "target": "file:src/pages/AccountDetailPage.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/domain/domain-glossary.md",
+      "target": "file:src/api/types.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/domain/domain-model.md",
+      "target": "file:src/api/types.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/domain/business-rules.md",
+      "target": "document:docs/domain/domain-glossary.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/domain/domain-glossary.md",
+      "target": "document:docs/domain/business-rules.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/domain/domain-model.md",
+      "target": "document:docs/domain/domain-glossary.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:docs/domain/domain-model.md",
+      "target": "document:docs/domain/business-rules.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}
